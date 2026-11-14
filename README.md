@@ -3,24 +3,33 @@
 Static website for gohiltechempire.com — built with plain HTML, CSS, and JavaScript.
 No build step required. Open index.html in any browser.
 
-## Deploy to GitHub Pages
+## Deploy to Cloudflare Pages
 
-1. Push all files to a public GitHub repository (e.g., `gohiltechempire`)
-2. Go to the repository Settings → Pages
-3. Source: Deploy from branch → main → / (root) → Save
-4. GitHub will provide a URL like `https://yourusername.github.io/gohiltechempire`
+The site is hosted on Cloudflare Pages with the Git integration. Every push to `main`
+publishes a new deployment; pushes to other branches get a preview URL.
 
-## Add Custom Domain (gohiltechempire.com)
+To create or recreate the project:
 
-1. Create a file named `CNAME` in the repo root containing exactly: `gohiltechempire.com`
-2. In your domain registrar's DNS settings, add:
-   - A record: `@` → `185.199.108.153`
-   - A record: `@` → `185.199.109.153`
-   - A record: `@` → `185.199.110.153`
-   - A record: `@` → `185.199.111.153`
-   - CNAME: `www` → `yourusername.github.io`
-3. In GitHub Pages settings, enter `gohiltechempire.com` as the custom domain
-4. Check "Enforce HTTPS" once the certificate provisions (10–30 min)
+1. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git
+2. Select the `gohiltechempire` repository
+3. Build settings:
+   - Framework preset: **None**
+   - Build command: **leave empty**
+   - Build output directory: **/**
+   - Production branch: **main**
+4. Save and Deploy
+
+There is no build step. Pages serves the repository root as static files.
+
+## Custom Domain (gohiltechempire.com)
+
+The domain is on Cloudflare DNS, so Pages manages the records itself.
+
+1. Pages project → Custom domains → Set up a domain
+2. Add `gohiltechempire.com`, then add `www.gohiltechempire.com`
+3. Cloudflare creates the proxied DNS records and provisions the certificate
+
+Do not add A records by hand. Pages owns these records.
 
 ## Local Preview
 
