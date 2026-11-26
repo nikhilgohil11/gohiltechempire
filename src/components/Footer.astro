@@ -1,0 +1,69 @@
+---
+import Wordmark from './Wordmark.astro';
+import { company } from '../data/content';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <Wordmark size="sm" />
+      <p class="footer-tagline">{company.tagline}</p>
+    </div>
+
+    <nav class="footer-legal" aria-label="Legal">
+      <a href="/privacy_policy.html">Privacy</a>
+      <a href="/terms_conditions.html">Terms</a>
+      <a href="/pricing.html">Pricing</a>
+    </nav>
+
+    <p class="footer-copy">© {year} {company.name}. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--hairline);
+    padding-block: var(--space-2xl);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-lg);
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+  }
+
+  .footer-tagline {
+    color: var(--text-dim);
+    font-size: var(--text-small);
+  }
+
+  .footer-legal {
+    display: flex;
+    gap: var(--space-lg);
+    font-size: var(--text-small);
+  }
+
+  .footer-legal a {
+    color: var(--text-dim);
+  }
+
+  .footer-legal a:hover {
+    color: var(--text-primary);
+  }
+
+  .footer-copy {
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+  }
+</style>

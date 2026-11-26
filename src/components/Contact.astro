@@ -1,0 +1,95 @@
+---
+import { contact, company } from '../data/content';
+
+const mailto = (subject?: string) =>
+  subject
+    ? `mailto:${company.email}?subject=${encodeURIComponent(subject)}`
+    : `mailto:${company.email}`;
+---
+
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">{contact.eyebrow}</p>
+      <h2>{contact.heading}</h2>
+      <p class="lead">{contact.lead}</p>
+    </div>
+
+    <a class="contact-email" href={mailto()}>{company.email}</a>
+
+    <div class="contact-paths">
+      {
+        contact.paths.map((path) => (
+          <a class="btn btn-secondary" href={mailto(path.subject)}>
+            {path.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <dl class="contact-facts">
+      {
+        contact.facts.map((fact) => (
+          <div class="contact-fact">
+            <dt class="contact-fact-label">{fact.label}</dt>
+            <dd class="contact-fact-value">{fact.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .contact-email {
+    display: inline-block;
+    max-width: 100%;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: clamp(1.125rem, 0.85rem + 1.4vw, 2rem);
+    letter-spacing: -0.02em;
+    word-break: break-word;
+    border-bottom: 1px solid var(--accent-ring);
+    padding-bottom: var(--space-2xs);
+  }
+
+  .contact-email:hover {
+    color: var(--accent-hover);
+    border-bottom-color: var(--accent-hover);
+  }
+
+  .contact-paths {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+  }
+
+  .contact-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: var(--space-lg);
+    margin-top: var(--space-3xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--hairline);
+  }
+
+  .contact-fact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+  }
+
+  .contact-fact-label {
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    letter-spacing: var(--track-meta);
+    text-transform: uppercase;
+  }
+
+  .contact-fact-value {
+    color: var(--text-primary);
+    font-size: var(--text-small);
+  }
+</style>
