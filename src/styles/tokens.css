@@ -1,0 +1,121 @@
+/* Design tokens — Gohil Tech Empire
+   Neutral obsidian architecture. Gold is the single accent and is
+   deliberately rationed: wordmark, active nav, one rule per section,
+   key numerals, primary CTA. Green is status only, never decoration. */
+
+:root {
+  /* ---- Surface architecture ---- */
+  --canvas: #07080a;
+  --surface-1: #0e1116;
+  --surface-2: #141820;
+  --surface-raised: #1a1f29;
+
+  /* ---- Hairlines ---- */
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-active: rgba(255, 255, 255, 0.18);
+  --hairline-grid: rgba(255, 255, 255, 0.025);
+
+  /* ---- Text ---- */
+  --text-primary: #f5f7fa;
+  --text-body: #94a3b8;
+  /* Lifted from the usual #64748B so 12px eyebrows still clear
+     4.5:1 against both the canvas and the panel surfaces. */
+  --text-dim: #74839a;
+
+  /* ---- Accent: gold, retuned for the obsidian canvas ---- */
+  --accent: #d9a441;
+  --accent-hover: #e8b65c;
+  --accent-dim: #8a6826;
+  --accent-wash: rgba(217, 164, 65, 0.08);
+  --accent-ring: rgba(217, 164, 65, 0.32);
+
+  /* ---- Status: semantic only ---- */
+  --status-live: #10b981;
+  --status-live-wash: rgba(16, 185, 129, 0.12);
+  --status-live-ring: rgba(16, 185, 129, 0.25);
+
+  /* ---- Type families ---- */
+  --font-display: 'Geist Variable', system-ui, -apple-system, sans-serif;
+  --font-body: 'Geist Variable', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', monospace;
+
+  /* ---- Fluid type scale ---- */
+  --text-display: clamp(2.75rem, 1.6rem + 5.2vw, 5.5rem);
+  --text-h1: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
+  --text-h2: clamp(1.875rem, 1.3rem + 2.4vw, 3rem);
+  --text-h3: clamp(1.25rem, 1.05rem + 0.9vw, 1.625rem);
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-body-size: 1rem;
+  --text-small: 0.875rem;
+  --text-meta: 0.75rem;
+
+  /* ---- Tracking ---- */
+  --track-display: -0.04em;
+  --track-h1: -0.035em;
+  --track-h2: -0.025em;
+  --track-h3: -0.015em;
+  --track-body: -0.005em;
+  --track-meta: 0.08em;
+
+  /* ---- Leading ---- */
+  --leading-display: 0.98;
+  --leading-heading: 1.08;
+  --leading-body: 1.65;
+  --leading-meta: 1.4;
+
+  /* ---- Weights ---- */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* ---- Measure ---- */
+  --measure: 65ch;
+  --measure-tight: 52ch;
+
+  /* ---- Layout ---- */
+  --container: 1240px;
+  --gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+  --columns: 12;
+
+  /* ---- Spacing ---- */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4.5rem;
+  --space-section: clamp(4.5rem, 3rem + 7vw, 9rem);
+
+  /* ---- Radius: restrained, nothing rounder than 8px ---- */
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 999px;
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 600ms;
+  --duration-reveal: 900ms;
+
+  /* ---- Z layers ---- */
+  --z-canvas: 0;
+  --z-content: 10;
+  --z-nav: 100;
+  --z-overlay: 200;
+}
+
+/* Motion tokens collapse rather than disappear, so transitions that
+   carry meaning still resolve instantly instead of breaking layout. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 1ms;
+    --duration-base: 1ms;
+    --duration-slow: 1ms;
+    --duration-reveal: 1ms;
+  }
+}
