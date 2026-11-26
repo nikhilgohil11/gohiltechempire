@@ -1,0 +1,122 @@
+const legacyHamburger = document.querySelector(".hamburger");
+const navToggle = document.querySelector(".nav-toggle");
+
+if (legacyHamburger && !navToggle) {
+  const legacyMenu = document.querySelector(".nav-menu");
+  const legacyNav = document.querySelector(".navbar");
+
+  legacyHamburger.addEventListener("click", () => {
+    legacyHamburger.classList.toggle("active");
+    legacyMenu.classList.toggle("active");
+    document.body.classList.toggle("nav-open");
+  });
+
+  document.querySelectorAll(".nav-menu a").forEach((link) => {
+    link.addEventListener("click", () => {
+      legacyHamburger.classList.remove("active");
+      legacyMenu.classList.remove("active");
+      document.body.classList.remove("nav-open");
+    });
+  });
+
+  document.addEventListener("click", (event) => {
+    if (legacyNav && !legacyNav.contains(event.target)) {
+      legacyHamburger.classList.remove("active");
+      legacyMenu.classList.remove("active");
+      document.body.classList.remove("nav-open");
+    }
+  });
+}
+
+if (navToggle) {
+  const nav = document.querySelector("nav");
+  const menu = document.getElementById("nav-menu");
+  const navLinks = document.querySelectorAll(".nav-link");
+  const sections = document.querySelectorAll("section[id]");
+  const visibleSections = new Map();
+
+  window.addEventListener("scroll", () => {
+    nav.classList.toggle("scrolled", window.scrollY > 80);
+  }, { passive: true });
+
+  nav.classList.toggle("scrolled", window.scrollY > 80);
+
+  const setActive = (id) => {
+    navLinks.forEach((link) => {
+      const active = link.getAttribute("href") === `#${id}`;
+      link.classList.toggle("active", active);
+      if (active) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        visibleSections.set(entry.target.id, entry.intersectionRect.height);
+      } else {
+        visibleSections.delete(entry.target.id);
+      }
+    });
+
+    let currentId = null;
+    let largest = 0;
+
+    visibleSections.forEach((height, id) => {
+      if (height > largest) {
+        largest = height;
+        currentId = id;
+      }
+    });
+
+    if (!currentId) return;
+
+    const section = document.getElementById(currentId);
+    const viewportShare = largest / window.innerHeight;
+    const shorterThanThreshold = section.offsetHeight < window.innerHeight * 0.4;
+    const mostlyOnScreen = largest > section.offsetHeight * 0.6;
+
+    if (viewportShare > 0.4 || (shorterThanThreshold && mostlyOnScreen)) {
+      setActive(currentId);
+    }
+  }, {
+    threshold: [0.15, 0.25, 0.4, 0.55, 0.7, 0.85, 1]
+  });
+
+  sections.forEach((section) => observer.observe(section));
+
+  const setMenuOpen = (open) => {
+    document.body.classList.toggle("open", open);
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+
+  navToggle.addEventListener("click", () => {
+    setMenuOpen(!document.body.classList.contains("open"));
+  });
+
+  document.querySelector(".nav-close").addEventListener("click", () => {
+    setMenuOpen(false);
+  });
+
+  menu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setMenuOpen(false));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setMenuOpen(false);
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth >= 768) setMenuOpen(false);
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", (event) => {
+      const target = document.querySelector(anchor.getAttribute("href"));
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({ behavior: "smooth" });
+    });
+  });
+}
