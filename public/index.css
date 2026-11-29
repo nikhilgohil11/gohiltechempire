@@ -337,6 +337,48 @@ p {
   font-size: var(--text-small);
 }
 
+/* Numbered sub-steps inside a card, e.g. the NEHR approval track */
+.step-list {
+  display: grid;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.step-list li {
+  display: flex;
+  gap: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--hairline);
+}
+
+.step-index {
+  flex-shrink: 0;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  letter-spacing: var(--track-meta);
+  padding-top: 0.15rem;
+}
+
+.step-list h4 {
+  margin-bottom: 0.35rem;
+  color: var(--text-primary);
+  font-size: var(--text-small);
+}
+
+/* Inline text links inside body copy, which otherwise inherit color */
+.inline-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--accent-ring);
+}
+
+.inline-link:hover {
+  color: var(--accent-hover);
+  text-decoration-color: var(--accent);
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -717,6 +759,10 @@ p {
   font-size: var(--text-small);
   color: var(--text-primary);
   line-height: 1.45;
+}
+
+.milestone-list {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .trust-item span {
