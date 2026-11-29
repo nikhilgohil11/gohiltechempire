@@ -18,7 +18,7 @@ Build a proper business case-study page and surface all four owned products on t
 - [ ] Confirm page URL (`/case-studies.html` vs `/work.html` vs other)
 - [ ] Confirm tone: product portfolio (“software we own and run”) vs client-style case studies
 - [ ] Confirm landing wiring: new **Work / Case Studies** nav item + preview section on homepage, or footer link only
-- [ ] Create case-study page shell matching gte.studio design system (`public/v2/`)
+- [ ] Create case-study page shell matching gte.studio design system (`public/index.css`)
 - [ ] Add all four projects as case studies:
   - [ ] AI Productivity ROI Dashboard — B2B SaaS · AI
   - [ ] Event Ticketing SaaS — white-label ticketing, QR check-in
@@ -53,5 +53,5 @@ For each of: **AI Productivity ROI Dashboard**, **Event Ticketing SaaS**, **dail
 ## Notes
 
 - Old company site content lives in `reference/index.html` (not served).
-- Design assets for the gte.studio landing: `public/v2/index2.css`, `public/v2/index2.js`.
+- Design assets for the gte.studio landing: `public/index.css`, `public/index.js`.
 - Contact: `gohil@gohiltechempire.com`

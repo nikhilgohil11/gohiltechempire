@@ -12,7 +12,7 @@ npm run preview  # serve the built output
 ## Layout
 
 - `public/index.html` — **primary landing page** (gte.studio)
-- `public/v2/` — landing CSS/JS
+- `public/index.css`, `public/index.js` — landing styles and behavior
 - `public/` — also pricing, privacy, terms, images
 - `docs/tasks.md` — open site tasks (case studies, etc.)
 - `src/pages` — optional Astro routes (styleguide); legacy homepage archived under `reference/`
@@ -46,7 +46,7 @@ Do not add A records by hand. Pages owns these records.
 
 ## Update Content
 
-Edit the landing page at `public/index.html` and styles/scripts under `public/v2/`.
+Edit the landing page at `public/index.html`, with styles in `public/index.css` and behavior in `public/index.js`.
 Tracked follow-ups (including case studies) live in `docs/tasks.md`.
 Pricing, privacy, and terms are plain HTML in `public/` and are edited directly.
 
