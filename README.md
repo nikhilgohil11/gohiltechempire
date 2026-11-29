@@ -1,7 +1,22 @@
 # Gohil Tech Empire — Official Website
 
-Static website for gohiltechempire.com — built with plain HTML, CSS, and JavaScript.
-No build step required. Open index.html in any browser.
+Website for gohiltechempire.com. Primary landing is the gte.studio static page; Astro still builds supporting routes (e.g. styleguide) into `dist/`.
+
+```bash
+npm install
+npm run dev      # local dev server
+npm run build    # static output into dist/
+npm run preview  # serve the built output
+```
+
+## Layout
+
+- `public/index.html` — **primary landing page** (gte.studio)
+- `public/v2/` — landing CSS/JS
+- `public/` — also pricing, privacy, terms, images
+- `docs/tasks.md` — open site tasks (case studies, etc.)
+- `src/pages` — optional Astro routes (styleguide); legacy homepage archived under `reference/`
+- `reference` — previous hand-written site + old Astro homepage, kept for content reference. Not built, not served.
 
 ## Deploy to Cloudflare Pages
 
@@ -13,13 +28,11 @@ To create or recreate the project:
 1. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git
 2. Select the `gohiltechempire` repository
 3. Build settings:
-   - Framework preset: **None**
-   - Build command: **leave empty**
-   - Build output directory: **/**
+   - Framework preset: **Astro**
+   - Build command: **npm run build**
+   - Build output directory: **dist**
    - Production branch: **main**
 4. Save and Deploy
-
-There is no build step. Pages serves the repository root as static files.
 
 ## Custom Domain (gohiltechempire.com)
 
@@ -31,16 +44,10 @@ The domain is on Cloudflare DNS, so Pages manages the records itself.
 
 Do not add A records by hand. Pages owns these records.
 
-## Local Preview
-
-```bash
-# No server needed — just open the file:
-open index.html
-# Or on Windows:
-start index.html
-```
-
 ## Update Content
 
-All content is in `index.html`. Edit the text directly.
+Edit the landing page at `public/index.html` and styles/scripts under `public/v2/`.
+Tracked follow-ups (including case studies) live in `docs/tasks.md`.
+Pricing, privacy, and terms are plain HTML in `public/` and are edited directly.
+
 Contact email: `gohil@gohiltechempire.com`

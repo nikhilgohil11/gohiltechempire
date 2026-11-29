@@ -1,0 +1,388 @@
+---
+import Base from '../layouts/Base.astro';
+
+const surfaces = [
+  { name: 'canvas', value: '#07080A', note: 'Page background' },
+  { name: 'surface-1', value: '#0E1116', note: 'Section bands' },
+  { name: 'surface-2', value: '#141820', note: 'Panels' },
+  { name: 'surface-raised', value: '#1A1F29', note: 'Hover, tags' },
+];
+
+const inks = [
+  { name: 'text-primary', value: '#F5F7FA', note: 'Headings' },
+  { name: 'text-body', value: '#94A3B8', note: 'Paragraphs' },
+  { name: 'text-dim', value: '#74839A', note: 'Eyebrows, labels' },
+];
+
+const accents = [
+  { name: 'accent', value: '#D9A441', note: 'The one accent' },
+  { name: 'accent-hover', value: '#E8B65C', note: 'Hover state' },
+  { name: 'accent-dim', value: '#8A6826', note: 'Quiet borders' },
+  { name: 'status-live', value: '#10B981', note: 'Status dots only' },
+];
+
+const scale = [
+  { token: 'display', label: 'Display', sample: 'We build and operate' },
+  { token: 'h1', label: 'H1', sample: 'We build and operate' },
+  { token: 'h2', label: 'H2', sample: 'Four practices. One team.' },
+  { token: 'h3', label: 'H3', sample: 'Owned SaaS' },
+];
+---
+
+<Base
+  title="Styleguide — Gohil Tech Empire"
+  description="Design tokens for the Gohil Tech Empire site."
+>
+  <main class="container page">
+    <header class="head">
+      <p class="eyebrow">Phase 1 · Design tokens</p>
+      <h1>Styleguide</h1>
+      <p class="lead">
+        Neutral obsidian architecture with a single gold accent, rationed to roughly a
+        tenth of the page. Green appears only as status.
+      </p>
+    </header>
+
+    <section class="block">
+      <h2>Surfaces</h2>
+      <hr class="hairline rule" />
+      <ul class="swatches">
+        {
+          surfaces.concat(inks).map((c) => (
+            <li class="swatch">
+              <span class="chip" style={`background:${c.value}`} />
+              <span class="swatch-name metric">--{c.name}</span>
+              <span class="swatch-value metric">{c.value}</span>
+              <span class="swatch-note">{c.note}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>Accent</h2>
+      <hr class="hairline rule" />
+      <ul class="swatches">
+        {
+          accents.map((c) => (
+            <li class="swatch">
+              <span class="chip" style={`background:${c.value}`} />
+              <span class="swatch-name metric">--{c.name}</span>
+              <span class="swatch-value metric">{c.value}</span>
+              <span class="swatch-note">{c.note}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>Type scale</h2>
+      <hr class="hairline rule" />
+      <div class="specimens">
+        {
+          scale.map((s) => (
+            <div class="specimen">
+              <span class="eyebrow">{s.label}</span>
+              <p class={`sample sample-${s.token}`}>{s.sample}</p>
+            </div>
+          ))
+        }
+        <div class="specimen">
+          <span class="eyebrow">Body · 65ch measure</span>
+          <p>
+            Architecture, implementation, and release stay with the same people, and then
+            those people keep the software running. There is no separate delivery team and
+            no separate operations team.
+          </p>
+        </div>
+        <div class="specimen">
+          <span class="eyebrow">Mono · tabular metrics</span>
+          <p class="metric mono-row">4 practices · 5 products · 2026</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Components</h2>
+      <hr class="hairline rule" />
+      <div class="components">
+        <div class="demo">
+          <span class="eyebrow">Buttons</span>
+          <div class="row">
+            <a class="btn btn-primary" href="#">Primary action</a>
+            <a class="btn btn-ghost" href="#">Secondary</a>
+          </div>
+        </div>
+        <div class="demo">
+          <span class="eyebrow">Status and tags</span>
+          <div class="row">
+            <span class="badge"><span class="dot" />Live</span>
+            <span class="tag">iOS</span>
+            <span class="tag">Android</span>
+            <span class="tag">Web</span>
+          </div>
+        </div>
+        <div class="demo">
+          <span class="eyebrow">Hairline panel</span>
+          <div class="panel">
+            <p class="metric panel-figure">05</p>
+            <p class="panel-note">Products in production</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <button id="grid-toggle" class="btn btn-ghost" type="button" aria-pressed="false">
+        Toggle 12-column grid
+      </button>
+    </footer>
+  </main>
+</Base>
+
+<script>
+  const toggle = document.getElementById('grid-toggle');
+  toggle?.addEventListener('click', () => {
+    const on = document.body.dataset.grid === 'on';
+    document.body.dataset.grid = on ? 'off' : 'on';
+    toggle.setAttribute('aria-pressed', String(!on));
+  });
+</script>
+
+<style>
+  .page {
+    position: relative;
+    z-index: var(--z-content);
+    padding-block: var(--space-3xl);
+  }
+
+  .head {
+    max-width: var(--measure);
+  }
+
+  .head h1 {
+    margin-block: var(--space-md) var(--space-lg);
+  }
+
+  .block {
+    margin-top: var(--space-3xl);
+  }
+
+  .rule {
+    margin-block: var(--space-lg) var(--space-xl);
+  }
+
+  .swatches {
+    display: grid;
+    gap: 1px;
+    background: var(--hairline);
+    border: 1px solid var(--hairline);
+  }
+
+  .swatch {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: var(--space-xs) var(--space-md);
+    align-items: center;
+    padding: var(--space-md);
+    background: var(--surface-1);
+  }
+
+  .chip {
+    grid-row: span 2;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--hairline-active);
+    border-radius: var(--radius-sm);
+  }
+
+  .swatch-name {
+    color: var(--text-primary);
+    font-size: var(--text-small);
+  }
+
+  .swatch-value,
+  .swatch-note {
+    font-size: var(--text-meta);
+    color: var(--text-dim);
+  }
+
+  .swatch-value {
+    grid-column: 2;
+  }
+
+  .swatch-note {
+    display: none;
+  }
+
+  .specimens {
+    display: grid;
+    gap: var(--space-2xl);
+  }
+
+  .specimen .eyebrow {
+    display: block;
+    margin-bottom: var(--space-sm);
+  }
+
+  .sample {
+    max-width: none;
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-heading);
+  }
+
+  .sample-display {
+    font-size: var(--text-display);
+    letter-spacing: var(--track-display);
+    line-height: var(--leading-display);
+  }
+
+  .sample-h1 {
+    font-size: var(--text-h1);
+    letter-spacing: var(--track-h1);
+  }
+
+  .sample-h2 {
+    font-size: var(--text-h2);
+    letter-spacing: var(--track-h2);
+  }
+
+  .sample-h3 {
+    font-size: var(--text-h3);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--track-h3);
+  }
+
+  .mono-row {
+    color: var(--text-primary);
+    font-size: var(--text-lead);
+  }
+
+  .components {
+    display: grid;
+    gap: var(--space-2xl);
+  }
+
+  .demo .eyebrow {
+    display: block;
+    margin-bottom: var(--space-md);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+    line-height: 1;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--canvas);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+  }
+
+  .btn-ghost {
+    border-color: var(--hairline-active);
+    color: var(--text-primary);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--text-body);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: 0.25rem 0.625rem;
+    background: var(--status-live-wash);
+    border: 1px solid var(--status-live-ring);
+    border-radius: var(--radius-pill);
+    color: var(--status-live);
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+  }
+
+  .dot {
+    width: 5px;
+    height: 5px;
+    background: var(--status-live);
+    border-radius: 50%;
+  }
+
+  .tag {
+    padding: 0.25rem 0.625rem;
+    background: var(--surface-raised);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-sm);
+    color: var(--text-body);
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+  }
+
+  .panel {
+    padding: var(--space-xl);
+    background: var(--surface-2);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-lg);
+  }
+
+  .panel-figure {
+    color: var(--accent);
+    font-size: var(--text-h2);
+    line-height: 1;
+  }
+
+  .panel-note {
+    margin-top: var(--space-xs);
+    color: var(--text-dim);
+    font-size: var(--text-small);
+  }
+
+  .foot {
+    margin-top: var(--space-3xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--hairline);
+  }
+
+  @media (min-width: 48rem) {
+    .swatch {
+      grid-template-columns: 2.5rem 16rem 8rem 1fr;
+    }
+
+    .swatch-value {
+      grid-column: auto;
+    }
+
+    .swatch-note {
+      display: block;
+    }
+
+    .chip {
+      grid-row: auto;
+    }
+
+    .components {
+      grid-template-columns: repeat(3, 1fr);
+      align-items: start;
+    }
+  }
+</style>

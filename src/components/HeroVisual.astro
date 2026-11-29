@@ -1,0 +1,115 @@
+---
+import HeroFigure from './HeroFigure.astro';
+
+const surfaces = ['iOS', 'Android', 'Web'];
+---
+
+<div class="hero-visual">
+  <div class="hero-stage">
+    <HeroFigure />
+    <div data-hero-stage></div>
+  </div>
+
+  {/* The labels live in the DOM rather than inside either rendering, so
+      they survive the swap from SVG to canvas and stay selectable. */}
+  <ul class="hero-surfaces">
+    {surfaces.map((surface) => <li>{surface}</li>)}
+  </ul>
+
+  <p class="hero-caption">
+    <span class="hero-caption-rule"></span>
+    We operate what we ship
+  </p>
+</div>
+
+<style>
+  .hero-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+  }
+
+  .hero-stage {
+    position: relative;
+    width: 100%;
+    max-width: 30rem;
+    aspect-ratio: 1;
+  }
+
+  /* Both renderings occupy the same square, so the swap is a cross-fade
+     with no layout shift. */
+  .hero-stage :global(.figure-svg),
+  .hero-stage :global(.hero-canvas) {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-stage :global(.hero-canvas) {
+    opacity: 0;
+    transition: opacity var(--duration-reveal) var(--ease-out);
+  }
+
+  .hero-stage :global(.hero-canvas[data-ready='true']) {
+    opacity: 1;
+  }
+
+  .hero-stage:has(:global(.hero-canvas[data-ready='true'])) :global(.figure-svg) {
+    opacity: 0;
+  }
+
+  .hero-surfaces {
+    display: flex;
+    gap: var(--space-lg);
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    letter-spacing: var(--track-meta);
+    text-transform: uppercase;
+  }
+
+  .hero-caption {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    letter-spacing: var(--track-meta);
+    text-transform: uppercase;
+  }
+
+  .hero-caption-rule {
+    width: 1.5rem;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  /* The canvas is decorative and must never eat a click or a scroll. */
+  .hero-stage :global(.hero-canvas),
+  .hero-stage :global(.hero-canvas canvas) {
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  import { canvasEligible } from './hero/eligible';
+
+  const mount = document.querySelector<HTMLElement>('[data-hero-stage]');
+
+  /* The gate runs before anything heavy is imported, and the observer
+     delays even the eligible case until the hero is close to view. */
+  if (mount && canvasEligible()) {
+    const observer = new IntersectionObserver(
+      async (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        const { mountHeroStage } = await import('./hero/mount');
+        mountHeroStage(mount);
+      },
+      { rootMargin: '200px' }
+    );
+
+    observer.observe(mount);
+  }
+</script>

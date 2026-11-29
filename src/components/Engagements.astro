@@ -1,0 +1,95 @@
+---
+import { engagements } from '../data/content';
+---
+
+<section class="section" id="engagements">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">{engagements.eyebrow}</p>
+      <h2>{engagements.heading}</h2>
+      <p class="lead">{engagements.lead}</p>
+    </div>
+
+    <div class="paths">
+      {
+        engagements.paths.map((path) => (
+          <article class="path">
+            <p class="eyebrow path-kicker">{path.kicker}</p>
+            <h3>{path.title}</h3>
+            <p class="path-body">{path.body}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <ol class="standards">
+      {
+        engagements.standards.map((standard) => (
+          <li class="standard">
+            <p class="standard-step metric">{standard.step}</p>
+            <h3 class="standard-title">{standard.title}</h3>
+            <p class="standard-body">{standard.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .paths {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    gap: var(--space-xl);
+  }
+
+  .path {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-xl);
+    background: var(--surface-1);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-lg);
+  }
+
+  .path-kicker {
+    color: var(--accent);
+  }
+
+  .path-body {
+    color: var(--text-body);
+    font-size: var(--text-small);
+  }
+
+  /* The three standards are a sequence, so they are numbered and carry a
+     top rule each, reading left to right as scope, build, operate. */
+  .standards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: var(--space-xl);
+    margin-top: var(--space-3xl);
+  }
+
+  .standard {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--hairline-active);
+  }
+
+  .standard-step {
+    color: var(--text-dim);
+    font-size: var(--text-meta);
+  }
+
+  .standard-title {
+    font-size: var(--text-lead);
+  }
+
+  .standard-body {
+    color: var(--text-body);
+    font-size: var(--text-small);
+  }
+</style>

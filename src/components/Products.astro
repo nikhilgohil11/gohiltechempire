@@ -1,0 +1,80 @@
+---
+import { products } from '../data/content';
+---
+
+<section class="section" id="products">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">{products.eyebrow}</p>
+      <h2>{products.heading}</h2>
+      <p class="lead">{products.lead}</p>
+    </div>
+
+    <div class="product-grid">
+      {
+        products.items.map((product) => (
+          <article class="product">
+            <div class="product-top">
+              <p class="product-category">{product.category}</p>
+              <span class="badge">Live</span>
+            </div>
+
+            <h3 class="product-name">{product.name}</h3>
+            <p class="product-copy">{product.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+    gap: 1px;
+    background: var(--surface-1);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  /* Each panel paints its own 1px ring, and adjacent rings overlap inside
+     the 1px gap. That gives shared borders without doubling them, and
+     leaves any trailing empty cell on the plain panel surface. */
+  .product {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-xl);
+    background: var(--surface-1);
+    box-shadow: 0 0 0 1px var(--hairline);
+  }
+
+  .product:hover {
+    background: var(--surface-2);
+  }
+
+  .product-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+  }
+
+  .product-category {
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    letter-spacing: 0.04em;
+  }
+
+  .product-name {
+    text-wrap: balance;
+  }
+
+  .product-copy {
+    color: var(--text-body);
+    font-size: var(--text-small);
+  }
+</style>

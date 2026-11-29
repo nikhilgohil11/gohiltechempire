@@ -1,0 +1,99 @@
+---
+/* Static structural diagram of the practice: an agent core, the operations
+   ring around it, and the distribution surfaces it ships to. It is the
+   rendering every visitor gets first, and the one that stays for anyone
+   without WebGL, on reduced motion, or on a low-power device. */
+
+const cx = 210;
+const cy = 210;
+const distribution = [
+  { label: 'iOS', angle: -90 },
+  { label: 'Android', angle: 30 },
+  { label: 'Web', angle: 150 },
+];
+
+const point = (angle: number, radius: number) => {
+  const rad = (angle * Math.PI) / 180;
+  return { x: cx + radius * Math.cos(rad), y: cy + radius * Math.sin(rad) };
+};
+---
+
+<svg class="figure-svg" viewBox="0 0 420 420" fill="none" role="presentation" aria-hidden="true">
+  <defs>
+    <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Distribution ring -->
+  <circle cx={cx} cy={cy} r="168" stroke="var(--hairline)" stroke-width="1" />
+
+  <!-- Operations ring: dashed, because it is continuous work, not a boundary -->
+  <circle
+    cx={cx}
+    cy={cy}
+    r="112"
+    stroke="var(--hairline-active)"
+    stroke-width="1"
+    stroke-dasharray="2 7"
+  />
+
+  <!-- Spokes from the core out to each distribution surface -->
+  {
+    distribution.map(({ angle }) => {
+      const inner = point(angle, 56);
+      const outer = point(angle, 168);
+      return (
+        <line
+          x1={inner.x}
+          y1={inner.y}
+          x2={outer.x}
+          y2={outer.y}
+          stroke="var(--hairline)"
+          stroke-width="1"
+        />
+      );
+    })
+  }
+
+  <!-- Agent core -->
+  <circle cx={cx} cy={cy} r="86" fill="url(#core-glow)" />
+  <circle cx={cx} cy={cy} r="52" fill="var(--surface-2)" stroke="var(--accent-ring)" stroke-width="1" />
+  <circle cx={cx} cy={cy} r="5" fill="var(--accent)" />
+  <text x={cx} y={cy + 26} text-anchor="middle" class="figure-core-label" fill="var(--text-dim)"
+    >AGENT CORE</text
+  >
+
+  <!-- Distribution nodes -->
+  {
+    distribution.map(({ label, angle }) => {
+      const node = point(angle, 168);
+      const labelPoint = point(angle, 192);
+      return (
+        <>
+          <circle cx={node.x} cy={node.y} r="4" fill="var(--canvas)" stroke="var(--text-dim)" stroke-width="1" />
+          <text x={labelPoint.x} y={labelPoint.y + 4} text-anchor="middle" class="figure-label" fill="var(--text-dim)">
+            {label.toUpperCase()}
+          </text>
+        </>
+      );
+    })
+  }
+</svg>
+
+<style>
+  .figure-svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    transition: opacity var(--duration-slow) var(--ease-out);
+  }
+
+  .figure-label,
+  .figure-core-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+</style>

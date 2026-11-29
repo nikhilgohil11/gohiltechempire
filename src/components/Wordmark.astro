@@ -1,0 +1,63 @@
+---
+import { company } from '../data/content';
+
+interface Props {
+  size?: 'md' | 'sm';
+  href?: string;
+}
+
+const { size = 'md', href = '#top' } = Astro.props;
+---
+
+<a class:list={['wordmark', `wordmark-${size}`]} href={href}>
+  <span class="wordmark-mark">{company.shortName}</span>
+  <span class="wordmark-dot" aria-hidden="true">·</span>
+  <span class="wordmark-full">{company.name}</span>
+</a>
+
+<style>
+  .wordmark {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-xs);
+    white-space: nowrap;
+  }
+
+  .wordmark-mark {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.1em;
+  }
+
+  .wordmark-dot {
+    color: var(--text-dim);
+  }
+
+  .wordmark-full {
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--track-meta);
+    text-transform: uppercase;
+  }
+
+  .wordmark-sm .wordmark-mark {
+    font-size: var(--text-meta);
+  }
+
+  .wordmark:hover .wordmark-full {
+    color: var(--accent);
+  }
+
+  /* Below the nav breakpoint the full name costs more width than it
+     earns, so the monogram carries the brand on its own. */
+  @media (max-width: 30rem) {
+    .wordmark-dot,
+    .wordmark-full {
+      display: none;
+    }
+  }
+</style>

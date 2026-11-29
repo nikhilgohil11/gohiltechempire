@@ -1,0 +1,154 @@
+---
+import { about, company } from '../data/content';
+---
+
+<section class="section" id="company">
+  <div class="container about-inner">
+    <div class="about-copy">
+      <div class="section-head">
+        <p class="eyebrow">{about.eyebrow}</p>
+        <h2>{about.heading}</h2>
+      </div>
+
+      {about.body.map((paragraph) => <p class="about-paragraph">{paragraph}</p>)}
+
+      <dl class="facts">
+        {
+          about.facts.map((fact) => (
+            <div class="fact">
+              <dt class="fact-label">{fact.label}</dt>
+              <dd class="fact-value">{fact.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <aside class="credential" aria-label="Company details">
+      <p class="credential-mark">{company.shortName}</p>
+      <p class="credential-name">{company.name}</p>
+      <hr class="hairline credential-rule" />
+      <dl class="credential-list">
+        {
+          about.credential.map((row) => (
+            <div class="credential-row">
+              <dt>{row.term}</dt>
+              <dd>{row.detail}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .about-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+    align-items: start;
+    gap: clamp(2rem, 1rem + 5vw, 5rem);
+  }
+
+  .section-head {
+    margin-bottom: var(--space-xl);
+  }
+
+  .about-paragraph + .about-paragraph {
+    margin-top: var(--space-md);
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: var(--space-lg);
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--hairline);
+  }
+
+  .fact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+  }
+
+  .fact-label {
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    letter-spacing: var(--track-meta);
+    text-transform: uppercase;
+  }
+
+  .fact-value {
+    color: var(--text-primary);
+    font-size: var(--text-small);
+  }
+
+  /* The credential card reads as a business card for KYC and partner
+     meetings, which is the context the previous site was built for. */
+  .credential {
+    position: sticky;
+    top: 6rem;
+    padding: var(--space-xl);
+    background: var(--surface-1);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-lg);
+  }
+
+  .credential-mark {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-h3);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.1em;
+  }
+
+  .credential-name {
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    letter-spacing: var(--track-meta);
+    text-transform: uppercase;
+  }
+
+  .credential-rule {
+    margin-block: var(--space-lg);
+  }
+
+  .credential-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .credential-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+  }
+
+  .credential-row dt {
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    letter-spacing: var(--track-meta);
+    text-transform: uppercase;
+  }
+
+  .credential-row dd {
+    color: var(--text-primary);
+    font-size: var(--text-small);
+  }
+
+  @media (max-width: 60rem) {
+    .about-inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .credential {
+      position: static;
+    }
+  }
+</style>

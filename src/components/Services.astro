@@ -1,0 +1,88 @@
+---
+import { services } from '../data/content';
+---
+
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">{services.eyebrow}</p>
+      <h2>{services.heading}</h2>
+      <p class="lead">{services.lead}</p>
+    </div>
+
+    <div class="service-list">
+      {
+        services.items.map((item, index) => (
+          <article class="service">
+            <p class="service-index metric">{String(index + 1).padStart(2, '0')}</p>
+
+            <div class="service-body">
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </div>
+
+            <ul class="tags service-tags">
+              {item.tags.map((tag) => (
+                <li class="tag">{tag}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .service-list {
+    border-top: 1px solid var(--hairline);
+  }
+
+  /* A rule-separated list rather than cards: four practices of one team
+     should read as one structure, not four detached objects. */
+  .service {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 14rem);
+    align-items: start;
+    gap: var(--space-xl);
+    padding-block: var(--space-xl);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .service-index {
+    color: var(--text-dim);
+    font-size: var(--text-meta);
+    line-height: 1.9;
+  }
+
+  .service-body h3 {
+    margin-bottom: var(--space-sm);
+  }
+
+  .service-tags {
+    justify-content: flex-end;
+    padding-top: var(--space-2xs);
+  }
+
+  @media (max-width: 60rem) {
+    .service {
+      grid-template-columns: 3rem minmax(0, 1fr);
+    }
+
+    .service-tags {
+      grid-column: 2;
+      justify-content: flex-start;
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .service {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    .service-tags {
+      grid-column: auto;
+    }
+  }
+</style>
