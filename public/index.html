@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.3.0/index.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5.3.0/index.min.css">
-  <link rel="stylesheet" href="/v2/index2.css">
+  <link rel="stylesheet" href="/index.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -191,13 +191,17 @@
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
         </button>
         <nav class="nav-links" aria-label="Primary">
-          <a href="#services" data-nav-link>Services</a>
-          <a href="#distribution" data-nav-link>AI Distribution</a>
-          <a href="#fde" data-nav-link>Agentic AI &amp; FDE</a>
-          <a href="#ai-services" data-nav-link>AI Services</a>
-          <a href="#platforms" data-nav-link>Multi-Platform Apps</a>
-          <a href="#testing" data-nav-link>Testing &amp; QA</a>
-          <a href="#compliance" data-nav-link>Security &amp; Compliance</a>
+          <div class="nav-item">
+            <a href="#services" data-nav-link aria-haspopup="true">Services</a>
+            <ul class="nav-sub">
+              <li><a href="#distribution" data-nav-link>AI Distribution</a></li>
+              <li><a href="#fde" data-nav-link>Agentic AI &amp; FDE</a></li>
+              <li><a href="#ai-services" data-nav-link>AI Services</a></li>
+              <li><a href="#platforms" data-nav-link>Multi-Platform Apps</a></li>
+              <li><a href="#testing" data-nav-link>Testing &amp; QA</a></li>
+              <li><a href="#compliance" data-nav-link>Security &amp; Compliance</a></li>
+            </ul>
+          </div>
           <a href="#industries" data-nav-link>Industries</a>
           <a href="#engagements" data-nav-link>How We Work</a>
           <a href="#faq" data-nav-link>FAQ</a>
@@ -413,25 +417,14 @@
           <p class="eyebrow">Who We Serve</p>
           <h2>Engineered for Traditional Enterprises and Frontier Tech Alike.</h2>
         </div>
-        <div class="toggle" role="group" aria-label="Industry track" data-industry-toggle>
-          <button class="toggle-btn" type="button" aria-pressed="true" data-track="frontier">Frontier &amp; Deep-Tech</button>
-          <button class="toggle-btn" type="button" aria-pressed="false" data-track="enterprise">Enterprise Modernization</button>
-        </div>
-        <div class="track-panel" data-track-panel="frontier" data-active="true">
-          <div class="industry-grid">
-            <article class="card"><h3>AI-Native Companies</h3><p>Embedded FDE pods for enterprise customer deployments, automated eval suites, and human-led red-teaming.</p></article>
-            <article class="card"><h3>Robotics Companies</h3><p>Hardware-in-the-loop device testing, fleet telemetry apps, companion interfaces, and vision/AI pipelines.</p></article>
-            <article class="card"><h3>Space Tech &amp; Hardware</h3><p>Mission-critical verification harnesses, computer vision, multi-platform operator apps, and strict security governance.</p></article>
-          </div>
-        </div>
-        <div class="track-panel" data-track-panel="enterprise">
-          <div class="industry-grid">
-            <article class="card"><h3>Banks &amp; Financial Services</h3><p>Governed KYC/AML triage agents, payment testing, PCI-DSS &amp; SOC 2 readiness, regulated UAT sign-off.</p></article>
-            <article class="card"><h3>Healthcare &amp; MedTech</h3><p>HIPAA-compliant AI pipelines, EHR/FHIR integrations, medical-device hardware &amp; companion-app QA.</p></article>
-            <article class="card"><h3>FMCG &amp; Retail</h3><p>Supply-chain and supplier-portal automation, omnichannel apps across every app store, demand-forecasting AI.</p></article>
-            <article class="card"><h3>Oil &amp; Gas / Industrial</h3><p>Predictive maintenance, engineering drawing intelligence, field compliance agents, and IoT/sensor QA.</p></article>
-            <article class="card"><h3>Software Agencies</h3><p>AI-native SDLC upgrades, white-label MCP/connector builds, and on-demand FDE or manual/AI QA capacity.</p></article>
-          </div>
+        <div class="industry-grid">
+          <article class="card"><h3>AI-Native &amp; Robotics</h3><p>Embedded FDE pods for enterprise customer deployments, automated eval suites, and human-led red-teaming, plus hardware-in-the-loop device testing, fleet telemetry apps, companion interfaces, and vision/AI pipelines.</p></article>
+          <article class="card"><h3>Space Tech &amp; Hardware</h3><p>Mission-critical verification harnesses, computer vision, multi-platform operator apps, and strict security governance.</p></article>
+          <article class="card"><h3>Banks &amp; Financial Services</h3><p>Governed KYC/AML triage agents, payment testing, PCI-DSS &amp; SOC 2 readiness, regulated UAT sign-off.</p></article>
+          <article class="card"><h3>Healthcare &amp; MedTech</h3><p>HIPAA-compliant AI pipelines, EHR/FHIR integrations, medical-device hardware &amp; companion-app QA.</p></article>
+          <article class="card"><h3>FMCG &amp; Retail</h3><p>Supply-chain and supplier-portal automation, omnichannel apps across every app store, demand-forecasting AI.</p></article>
+          <article class="card"><h3>Oil &amp; Gas / Industrial</h3><p>Predictive maintenance, engineering drawing intelligence, field compliance agents, and IoT/sensor QA.</p></article>
+          <article class="card"><h3>Software Agencies</h3><p>AI-native SDLC upgrades, white-label MCP/connector builds, and on-demand FDE or manual/AI QA capacity.</p></article>
         </div>
       </div>
     </section>
@@ -617,12 +610,12 @@
         </div>
         <div class="footer-col">
           <h4>Industries</h4>
+          <a href="#industries">AI-Native &amp; Robotics</a>
+          <a href="#industries">Space Tech &amp; Hardware</a>
           <a href="#industries">Banks &amp; Financial Services</a>
           <a href="#industries">Healthcare &amp; MedTech</a>
           <a href="#industries">FMCG &amp; Retail</a>
           <a href="#industries">Oil &amp; Gas / Industrial</a>
-          <a href="#industries">AI-Native &amp; Robotics</a>
-          <a href="#industries">Space Tech &amp; Hardware</a>
         </div>
         <div class="footer-col">
           <h4>Compliance &amp; Security</h4>
@@ -654,6 +647,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
-  <script src="/v2/index2.js" defer></script>
+  <script src="/index.js" defer></script>
 </body>
 </html>

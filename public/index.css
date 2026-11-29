@@ -1,4 +1,4 @@
-/* gte.studio v2 - design tokens and layout */
+/* gte.studio - design tokens and layout */
 
 :root {
   color-scheme: light dark;
@@ -22,7 +22,7 @@
   --danger-ring: rgba(248, 113, 113, 0.25);
   --glow-accent: rgba(16, 185, 129, 0.06);
   --glow-neutral: rgba(148, 163, 184, 0.04);
-  /* Hero lattice canvas - read by index2.js so CSS owns the palette */
+  /* Hero lattice canvas - read by index.js so CSS owns the palette */
   --lattice-line: rgba(255, 255, 255, 0.055);
   --lattice-cell-rgb: 148 163 184;
   --lattice-cell-base: 0.06;
@@ -432,6 +432,56 @@ p {
   color: var(--text-primary);
 }
 
+.nav-item {
+  position: relative;
+}
+
+.nav-sub {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: var(--z-overlay);
+  display: none;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 15rem;
+  margin: 0;
+  padding: 0.5rem;
+  list-style: none;
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  transform: translateX(-50%);
+}
+
+/* Invisible bridge so the pointer can travel from the label into the menu */
+.nav-sub::before {
+  content: '';
+  position: absolute;
+  top: -0.7rem;
+  right: 0;
+  left: 0;
+  height: 0.7rem;
+}
+
+.nav-item:hover .nav-sub,
+.nav-item:focus-within .nav-sub {
+  display: flex;
+}
+
+.nav-sub a {
+  display: block;
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+
+.nav-sub a:hover,
+.nav-sub a[aria-current='true'] {
+  background: var(--accent-wash);
+  color: var(--text-primary);
+}
+
 .nav-ctas {
   display: flex;
   align-items: center;
@@ -494,6 +544,39 @@ p {
     line-height: 1.2;
     padding: 0.55rem 0;
     width: 100%;
+  }
+
+  .nav-menu .nav-item {
+    width: 100%;
+  }
+
+  .nav-menu .nav-sub {
+    position: static;
+    display: flex;
+    min-width: 0;
+    margin: 0;
+    padding: 0 0 0.35rem 0.9rem;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    transform: none;
+  }
+
+  .nav-menu .nav-sub::before {
+    display: none;
+  }
+
+  .nav-menu .nav-sub a {
+    padding: 0.4rem 0;
+    font-size: 1rem;
+    color: var(--text-dim);
+    white-space: normal;
+  }
+
+  .nav-menu .nav-sub a:hover,
+  .nav-menu .nav-sub a[aria-current='true'] {
+    background: none;
+    color: var(--text-primary);
   }
 
   .nav-menu .nav-ctas {

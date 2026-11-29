@@ -1,4 +1,4 @@
-/* gte.studio v2 - interactions, motion, hero lattice canvas */
+/* gte.studio - interactions, motion, hero lattice canvas */
 
 (() => {
   const reduceMotion = () =>
