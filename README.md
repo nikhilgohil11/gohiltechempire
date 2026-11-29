@@ -1,6 +1,6 @@
 # Gohil Tech Empire — Official Website
 
-Website for gohiltechempire.com — an Astro static site with React islands.
+Website for gohiltechempire.com. Primary landing is the gte.studio static page; Astro still builds supporting routes (e.g. styleguide) into `dist/`.
 
 ```bash
 npm install
@@ -11,10 +11,12 @@ npm run preview  # serve the built output
 
 ## Layout
 
-- `src/pages` — routed pages
-- `src/layouts` — shared page shell
-- `public` — served as-is: the pricing, privacy, and terms pages, plus `images/`
-- `reference` — the previous hand-written site, kept for content reference. Not built, not served.
+- `public/index.html` — **primary landing page** (gte.studio)
+- `public/v2/` — landing CSS/JS
+- `public/` — also pricing, privacy, terms, images
+- `docs/tasks.md` — open site tasks (case studies, etc.)
+- `src/pages` — optional Astro routes (styleguide); legacy homepage archived under `reference/`
+- `reference` — previous hand-written site + old Astro homepage, kept for content reference. Not built, not served.
 
 ## Deploy to Cloudflare Pages
 
@@ -44,7 +46,8 @@ Do not add A records by hand. Pages owns these records.
 
 ## Update Content
 
-The landing page lives in `src/pages/index.astro`.
-The pricing, privacy, and terms pages are plain HTML in `public/` and are edited directly.
+Edit the landing page at `public/index.html` and styles/scripts under `public/v2/`.
+Tracked follow-ups (including case studies) live in `docs/tasks.md`.
+Pricing, privacy, and terms are plain HTML in `public/` and are edited directly.
 
 Contact email: `gohil@gohiltechempire.com`

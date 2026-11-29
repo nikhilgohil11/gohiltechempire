@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>gte.studio - Applied AI Engineering, Multi-Platform Distribution &amp; Hardware QA</title>
+  <meta name="description" content="gte.studio builds production AI systems, multi-platform apps, MCP servers, agent CLIs, hardware QA, and SOC 2 / HIPAA-ready architecture for enterprises and frontier tech teams.">
+  <link rel="canonical" href="https://gohiltechempire.com/">
+  <meta property="og:title" content="gte.studio - Applied AI Engineering Studio">
+  <meta property="og:description" content="Ship production AI, multi-platform apps, and agent distribution - without pilot fatigue.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gohiltechempire.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="gte.studio - Applied AI Engineering Studio">
+  <meta name="twitter:description" content="Ship production AI, multi-platform apps, and agent distribution - without pilot fatigue.">
+  <meta name="theme-color" content="#07080a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fffaf7" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307080A'/%3E%3Crect x='8' y='8' width='16' height='16' fill='none' stroke='%2310B981' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.3.0/index.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5.3.0/index.min.css">
+  <link rel="stylesheet" href="/v2/index2.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "gte.studio",
+    "url": "https://gohiltechempire.com/",
+    "email": "gohil@gohiltechempire.com",
+    "description": "Enterprise applied-AI engineering, multi-platform app distribution, hardware and agent QA, and compliance architecture studio."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "serviceType": "Applied AI Engineering",
+    "provider": {
+      "@type": "Organization",
+      "name": "gte.studio"
+    },
+    "areaServed": "Worldwide",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "gte.studio Practices",
+      "itemListElement": [
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI Distribution - MCP Servers, Agent CLIs & Connectors"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Agentic AI Systems & Forward-Deployed Engineering"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI Services"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Multi-Platform App & Marketplace Engineering"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Manual Testing, Hardware QA & AI Red-Teaming"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Security, Governance & Compliance Engineering"}}
+      ]
+    }
+  }
+  </script>
+  <script type="application/ld+json" id="faq-schema">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How long does it take to build a production MCP server and AI agent connectors for an existing SaaS app?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A production-grade MCP server with auth, tool schemas, and connectors into major agent ecosystems typically ships in a 4–6 week Production Accelerator. The first 1–2 weeks map your APIs, auth boundaries, and high-ROI tools; weeks 3–5 implement the server, CLI surface, and connector adapters; the final week hardens evaluation, logging, and release controls. Scope grows if you need simultaneous connectors across many coding agents and computer-use platforms."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which AI agents and model ecosystems can gte.studio distribute my product into?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "gte.studio builds distribution into ChatGPT, OpenAI dots, Claude, Claude Duet, Claude Cowork, Claude Code, Codex, Cursor, Gemini, OpenClaw, Hermes Agent, Grok Bot, Grok Build, DeepSeek, Kimi K3, Muse, Manus, Cue, Perplexity Computer, nanoclaw, and Paperclip. Delivery usually centers on a custom MCP server plus machine-readable CLIs and schemas so those agents can discover, call, and control your product safely."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you ship one codebase across iOS, Android, visionOS, Meta Quest, Amazon Vega OS, and desktop stores?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes - gte.studio engineers shared product cores with platform-specific shells, store compliance, and release pipelines for Apple (iOS, iPadOS, visionOS, tvOS, macOS), Android and alternative stores (Google Play, Android TV, Samsung Galaxy Store, Huawei AppGallery, Amazon Appstore), spatial and TV targets (Meta Quest Horizon OS, Amazon Vega OS), plus web/SaaS, desktop apps, and Microsoft Store or B2B marketplaces. Exact shareability depends on UI depth and hardware APIs, which we define in the architecture sprint."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does a Forward-Deployed Engineering pod from gte.studio actually do inside our team?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "An FDE pod embeds senior AI and full-stack engineers into your Slack, repositories, and private VPC to ship durable agentic systems that write back into your CRM, ERP, or internal APIs. They own architecture, implementation, human-in-the-loop approvals, eval harnesses, and Day-2 observability rather than producing strategy decks. Engagements start monthly and scale by workflow count and operating hours."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you test AI agents for prompt injection, jailbreaks, and unauthorized MCP tool access?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "gte.studio runs human-led multi-turn red-teaming against prompt injection, jailbreaks, goal hijacking, and unauthorized tool or MCP data leaks, then converts every finding into permanent automated regression evals. We pair adversarial sessions with harness guardrails, access-control checks, and logging verification so exploits discovered once cannot silently return. Regulated releases also receive exploratory real-device and payment QA when agents touch checkout or PHI-adjacent flows."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you perform physical hardware-in-the-loop testing for medical devices, IoT sensors, and robotics?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Hardware and device QA covers healthcare and medical devices, IoT sensors and companion apps (BLE/Wi-Fi/firmware sync), and robotics devices including telemetry, safety fail-safes, and operator UX. Testing combines hardware-in-the-loop benches, field verification, and companion-app flows that automated CI cannot reproduce. Findings feed regression suites and release gates before regulated UAT sign-off."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What AI services does gte.studio offer beyond agents and MCP distribution?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Beyond distribution and FDE, gte.studio delivers AI development, voice and chatbots, autonomous AI agents, computer vision, generative AI / custom LLM solutions, LLM fine-tuning, NLP development, and RAG knowledge retrieval systems. Each engagement starts from a production workflow with eval criteria, data boundaries, and an operate plan - not a disconnected prototype. Services can be combined with multi-platform apps or compliance engineering when procurement requires an end-to-end scope."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does gte.studio claim existing SOC 2 or HIPAA certification for client systems?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. gte.studio engineers SOC 2 Type I/II-ready and HIPAA-ready architecture: access controls, BAAs, encryption, audit evidence pipelines, and zero-data-retention model boundaries - but does not claim a completed CPA attestation on your behalf. Certification remains with your auditors after evidence collection. We deliver the controls, documentation, and handoff artifacts needed to enter that examination prepared."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does your end-to-end HIPAA-ready AI pipeline include?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A HIPAA-ready engagement follows four steps: Scope & BAAs (PHI mapping and signed BAAs across cloud hosts and zero-data-retention model providers); Technical Safeguards (unique user IDs, least-privilege RBAC, MFA, automatic logoff, AES-256 at rest, TLS 1.2+ in transit, 6-year audit logs, isolated non-PHI test environments); AI & Interoperability Controls (PHI de-identification before LLM inference and secure HL7/FHIR EHR integrations); and Verification & Recovery (Security Risk Assessments, access-control and penetration testing, backup/disaster-recovery drills, and breach-notification runbooks). Timelines usually start with a 2–3 week architecture sprint before a production build."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How are IP ownership and source code handled on gte.studio engagements?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Clients retain 100% ownership of engagement work product and source code delivered under the statement of work. gte.studio does not retain a license to reuse your proprietary systems, prompts, or data models beyond the contracted engagement unless a separate open-source or shared-component agreement is signed. This ownership model is written into the SOW before implementation starts."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between the Technical Audit Sprint and the Production Accelerator?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Technical Audit & Architecture Sprint (2–3 weeks) maps workflows, MCP/distribution feasibility, AI red-team or HIPAA/SOC 2 gap assessment, and a ranked ROI roadmap without committing to a full build. The Production Accelerator (4–6 weeks) is a fixed-scope delivery of one live AI agent, custom MCP server, multi-platform release, or hardware/QA verification suite in production. Teams that need ongoing capacity then move to monthly Forward-Deployed Engineering and QA pods."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who is a good fit for gte.studio versus a generalist digital agency?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "gte.studio fits CTOs, VPs of Engineering, and security leads who need production AI systems, multi-store distribution, hardware or agent QA, and compliance-ready architecture with accountable engineers - not marketing sites or prompt wrappers. Strong fits include banks, healthcare/MedTech, industrial operators, AI-native companies, robotics, and software agencies needing white-label MCP or QA capacity. If your primary need is brand creative without engineering ownership, a generalist agency is a better match."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you support both enterprise modernization tracks and frontier deep-tech teams?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Enterprise modernization covers banks and financial services, healthcare and MedTech, FMCG and retail, oil and gas / industrial, and software agencies with governed agents, store expansion, and audit readiness. Frontier and deep-tech covers AI-native companies, robotics, and space/hardware teams that need embedded FDE pods, HIL device testing, vision pipelines, and strict security governance. The same engineering standards apply; the industry track changes the regulatory and hardware constraints."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do we start a technical scoping call with gte.studio?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Email gohil@gohiltechempire.com with the subject “Technical Scoping Call” and a short note on the workflow, platforms, or compliance boundary you need to ship. A 30-minute call with engineering leads covers architecture options, timelines, and clear next steps - no sales deck. If you already know you need an architecture review or a sample eval plan, use those subjects so the right preparation happens before the call."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="nav" data-nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">gte.studio</span>
+        <span class="brand-desc">Applied AI Engineering</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle>
+        <svg width="22" height="14" viewBox="0 0 22 14" fill="none" aria-hidden="true"><path d="M1 1h20M1 7h20M1 13h20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <div class="nav-menu" id="nav-menu">
+        <button class="nav-close" type="button" aria-label="Close menu" data-nav-close>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#services" data-nav-link>Services</a>
+          <a href="#distribution" data-nav-link>AI Distribution</a>
+          <a href="#fde" data-nav-link>Agentic AI &amp; FDE</a>
+          <a href="#ai-services" data-nav-link>AI Services</a>
+          <a href="#platforms" data-nav-link>Multi-Platform Apps</a>
+          <a href="#testing" data-nav-link>Testing &amp; QA</a>
+          <a href="#compliance" data-nav-link>Security &amp; Compliance</a>
+          <a href="#industries" data-nav-link>Industries</a>
+          <a href="#engagements" data-nav-link>How We Work</a>
+          <a href="#faq" data-nav-link>FAQ</a>
+        </nav>
+        <div class="nav-ctas">
+          <a class="btn btn-ghost" href="mailto:gohil@gohiltechempire.com?subject=Architecture%20Review">Architecture Review</a>
+          <a class="btn btn-primary" href="mailto:gohil@gohiltechempire.com?subject=Technical%20Scoping%20Call">Book a Scoping Call</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- SECTION 2: Hero -->
+    <section class="hero">
+      <canvas class="hero-bg" data-hero-bg aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div class="hero-copy" data-reveal>
+          <p class="eyebrow hero-eyebrow">Applied AI Engineering · Multi-Platform Distribution · Hardware &amp; Agent QA</p>
+          <h1>Ship Production AI, Multi-Platform Apps, and Agent Distribution - Without Pilot Fatigue.</h1>
+          <p class="lead hero-lead">We build, harden, and ship production AI, multi-platform apps, and compliance-ready systems.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:gohil@gohiltechempire.com?subject=Technical%20Scoping%20Call">Book a Technical Scoping Call</a>
+            <a class="btn btn-ghost" href="#services">Explore Our 6 Practice Areas</a>
+          </div>
+          <p class="hero-caption"><span>Distribution</span><span>Harness</span><span>Compliance VPC</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Trust -->
+    <section class="trust" aria-label="Engineering standards">
+      <div class="container">
+        <ul class="trust-list">
+          <li class="trust-item"><span>01</span>100% Client IP Ownership</li>
+          <li class="trust-item"><span>02</span>SOC 2 Type I/II &amp; ISO 27001-Ready Architecture</li>
+          <li class="trust-item"><span>03</span>HIPAA BAA &amp; Zero-Data-Retention AI Pipelines</li>
+          <li class="trust-item"><span>04</span>4–6 Week Production Accelerators</li>
+          <li class="trust-item"><span>05</span>Dedicated Forward-Deployed Engineering Pods</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Market shift -->
+    <section class="section" id="why">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Why We Exist</p>
+          <h2>Demos Are Cheap. Production Reliability Is Everything.</h2>
+        </div>
+        <div class="shift-grid">
+          <article class="shift-col stall" data-reveal>
+            <p class="eyebrow">Where Most Agencies Stall</p>
+            <h3>Pilot theater</h3>
+            <p>Standalone prompt wrappers, brittle demos that never write back to your ERP/CRM, apps locked to a single store, untested AI agents leaking data, and security bolted on after launch.</p>
+          </article>
+          <article class="shift-col ship" data-reveal>
+            <p class="eyebrow">How gte.studio Ships</p>
+            <h3>Production systems</h3>
+            <p>Agent harnesses with automated evals, auth-secured MCP servers and CLIs that put your product inside every major AI ecosystem, real-device and hardware-in-the-loop QA, and compliance engineered from commit one.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Six pillars -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Capabilities</p>
+          <h2>Six Integrated Engineering Practices. One Accountable Team.</h2>
+          <p class="lead">Engage us for a single high-impact wedge, or combine engineering, distribution, testing, and compliance end to end.</p>
+        </div>
+
+        <div class="tabs-wrap">
+        <div class="tabs" role="tablist" aria-label="Practice areas" data-tabs>
+          <button class="tab-btn" role="tab" id="tab-distribution" aria-controls="panel-distribution" aria-selected="true" data-tab="distribution">AI Distribution</button>
+          <button class="tab-btn" role="tab" id="tab-fde" aria-controls="panel-fde" aria-selected="false" data-tab="fde">Agentic AI &amp; FDE</button>
+          <button class="tab-btn" role="tab" id="tab-ai" aria-controls="panel-ai" aria-selected="false" data-tab="ai">AI Services</button>
+          <button class="tab-btn" role="tab" id="tab-platforms" aria-controls="panel-platforms" aria-selected="false" data-tab="platforms">Multi-Platform Apps</button>
+          <button class="tab-btn" role="tab" id="tab-testing" aria-controls="panel-testing" aria-selected="false" data-tab="testing">Testing &amp; QA</button>
+          <button class="tab-btn" role="tab" id="tab-security" aria-controls="panel-security" aria-selected="false" data-tab="security">Security &amp; Compliance</button>
+        </div>
+        </div>
+
+        <div class="tab-panel" id="panel-distribution" role="tabpanel" aria-labelledby="tab-distribution" data-panel="distribution" data-active="true">
+          <h3 id="distribution">Turn Your Existing App or SaaS Into an Agent-Ready Platform.</h3>
+          <p class="lead">Don't wait for users to open another browser tab. We make your existing APIs, workflows, and products discoverable, callable, and controllable across every major AI agent and model ecosystem.</p>
+          <div class="pillar-grid">
+            <article class="card">
+              <h3>Custom MCP Servers (Model Context Protocol)</h3>
+              <p>Production-ready, auth-secured MCP servers exposing existing APIs, databases, and internal tools to AI agents.</p>
+              <ul class="tags" style="margin-top:1rem"><li class="tag">MCP</li><li class="tag">Auth</li><li class="tag">Tools</li></ul>
+            </article>
+            <article class="card">
+              <h3>AI Agents CLI &amp; Tooling</h3>
+              <p>Machine-readable, agent-friendly CLIs, structured schemas, and SDKs built for autonomous coding and computer-use agents.</p>
+              <ul class="tags" style="margin-top:1rem"><li class="tag">CLI</li><li class="tag">Schemas</li><li class="tag">SDK</li></ul>
+            </article>
+            <article class="card">
+              <h3>Frontier Chat &amp; Workspace Agent Connectors</h3>
+              <p>Integrations, plugins, and connectors for ChatGPT, OpenAI dots, Claude, Claude Duet, Claude Cowork, Gemini, Grok Bot, DeepSeek, and Kimi K3.</p>
+              <ul class="tags" style="margin-top:1rem">
+                <li class="tag">ChatGPT</li><li class="tag">OpenAI dots</li><li class="tag">Claude</li><li class="tag">Claude Duet</li><li class="tag">Claude Cowork</li><li class="tag">Gemini</li><li class="tag">Grok Bot</li><li class="tag">DeepSeek</li><li class="tag">Kimi K3</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>AI Coding &amp; Developer Agent Integrations</h3>
+              <p>Tooling, extensions, and rules/skills packages for Claude Code, Codex, Cursor, and Grok Build.</p>
+              <ul class="tags" style="margin-top:1rem"><li class="tag">Claude Code</li><li class="tag">Codex</li><li class="tag">Cursor</li><li class="tag">Grok Build</li></ul>
+            </article>
+            <article class="card" style="grid-column:1/-1">
+              <h3>Autonomous &amp; Computer-Use Agent Enablement</h3>
+              <p>Native connectors, workflows, and action-ready endpoints for autonomous and computer-use agents across desktops, browsers, and long-running workflows.</p>
+              <ul class="tags" style="margin-top:1rem">
+                <li class="tag">Manus</li><li class="tag">Perplexity Computer</li><li class="tag">OpenClaw</li><li class="tag">nanoclaw</li><li class="tag">Hermes Agent</li><li class="tag">Muse</li><li class="tag">Cue</li><li class="tag">Paperclip</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+<div class="tab-panel" id="panel-fde" role="tabpanel" aria-labelledby="tab-fde" data-panel="fde" hidden data-active="false">
+          <h3 id="fde">Senior AI Engineers Embedded Directly Inside Your Stack.</h3>
+          <p class="lead">Skip 100-page strategy decks. Our Forward-Deployed Engineers join your Slack, repos, and private VPC to ship durable agentic systems that write directly back into your systems of record.</p>
+          <div class="pillar-grid">
+            <article class="card"><h3>Forward-Deployed AI Engineering (FDE) Pods</h3><p>Senior engineers embedded directly inside client teams, repos, and cloud VPCs.</p></article>
+            <article class="card"><h3>Production AI Agents &amp; Durable Orchestration</h3><p>Multi-agent systems with system-of-record write-back (CRM, ERP, internal tools) and durable workflow execution.</p></article>
+            <article class="card"><h3>4–6 Week AI Solution Accelerators / PoCs</h3><p>Fixed-scope builds moving a single high-ROI workflow into live production.</p></article>
+            <article class="card"><h3>Day-2 Managed Agent Operations</h3><p>Continuous monitoring, drift detection, cost optimization, and governance after launch.</p></article>
+          </div>
+        </div>
+
+<div class="tab-panel" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai" data-panel="ai" hidden data-active="false">
+          <h3 id="ai-services">Full-Spectrum Applied AI &amp; Model Engineering.</h3>
+          <p class="lead">Production AI services with eval criteria, data boundaries, and an operate plan from day one.</p>
+          <div class="pillar-grid">
+            <article class="card"><h3>AI Development Services</h3><p>Build ML and LLM-based intelligent systems.</p></article>
+            <article class="card"><h3>Voice and Chatbots</h3><p>AI-powered conversations.</p></article>
+            <article class="card"><h3>AI Agents</h3><p>Autonomous agents that work 24/7.</p></article>
+            <article class="card"><h3>Computer Vision</h3><p>Image and video solutions.</p></article>
+            <article class="card"><h3>Generative AI</h3><p>Custom LLM solutions.</p></article>
+            <article class="card"><h3>LLM Fine Tuning</h3><p>Tailor models to your data.</p></article>
+            <article class="card"><h3>NLP Development</h3><p>Natural language processing.</p></article>
+            <article class="card"><h3>RAG Development</h3><p>AI-powered knowledge retrieval.</p></article>
+          </div>
+        </div>
+
+<div class="tab-panel" id="panel-platforms" role="tabpanel" aria-labelledby="tab-platforms" data-panel="platforms" hidden data-active="false">
+          <h3 id="platforms">Build Once. Distribute Across Every Screen, Headset, and Store.</h3>
+          <p class="lead">Whether launching a net-new SaaS platform or expanding an existing product into new ecosystems, we handle engineering, store compliance, and release pipelines everywhere your users live.</p>
+          <div class="platform-matrix">
+            <article class="platform-row">
+              <h4>Apple Ecosystem</h4>
+              <p>Native and cross-platform apps for iOS, iPadOS, visionOS, tvOS, and macOS (Apple App Store).</p>
+              <ul class="tags" style="margin-top:0.75rem"><li class="tag">iOS</li><li class="tag">iPadOS</li><li class="tag">visionOS</li><li class="tag">tvOS</li><li class="tag">macOS</li><li class="tag">Apple App Store</li></ul>
+            </article>
+            <article class="platform-row">
+              <h4>Android &amp; Alternative Mobile/TV Stores</h4>
+              <p>Android (Google Play), Android TV, Samsung Galaxy Store, Huawei AppGallery, and Amazon Appstore.</p>
+              <ul class="tags" style="margin-top:0.75rem"><li class="tag">Android</li><li class="tag">Google Play</li><li class="tag">Android TV</li><li class="tag">Samsung Galaxy Store</li><li class="tag">Huawei AppGallery</li><li class="tag">Amazon Appstore</li></ul>
+            </article>
+            <article class="platform-row">
+              <h4>Spatial, Living-Room &amp; Emerging OS</h4>
+              <p>Meta Quest (Horizon OS) spatial/VR apps and Amazon Vega OS TV/device apps.</p>
+              <ul class="tags" style="margin-top:0.75rem"><li class="tag">Meta Quest</li><li class="tag">Horizon OS</li><li class="tag">Amazon Vega OS</li></ul>
+            </article>
+            <article class="platform-row">
+              <h4>Web, Desktop &amp; Microsoft Ecosystem</h4>
+              <p>Multi-tenant Web / SaaS platforms, native/cross-platform Desktop Apps (Windows, macOS, Linux), and Microsoft Store packaging and distribution.</p>
+              <ul class="tags" style="margin-top:0.75rem"><li class="tag">Web / SaaS</li><li class="tag">Windows</li><li class="tag">macOS</li><li class="tag">Linux</li><li class="tag">Microsoft Store</li></ul>
+            </article>
+            <article class="platform-row">
+              <h4>B2B &amp; Ecosystem Marketplaces</h4>
+              <p>Packaging existing SaaS products for partner marketplaces plus full store compliance and release management.</p>
+              <ul class="tags" style="margin-top:0.75rem"><li class="tag">Chrome Web Store</li><li class="tag">Slack</li><li class="tag">Shopify</li><li class="tag">Salesforce</li><li class="tag">Atlassian</li><li class="tag">Store Compliance</li><li class="tag">Release Management</li></ul>
+            </article>
+          </div>
+        </div>
+
+<div class="tab-panel" id="panel-testing" role="tabpanel" aria-labelledby="tab-testing" data-panel="testing" hidden data-active="false">
+          <h3 id="testing">Human Judgment Where Automated Scripts Stop.</h3>
+          <p class="lead">Automated CI catches syntax bugs - it misses physical hardware quirks, regional payment friction, and multi-turn AI exploits. We combine specialist human testers with automated evaluation harnesses.</p>
+          <div class="pillar-grid">
+            <article class="card"><h3>Hardware &amp; Physical Device Testing (Healthcare, IoT &amp; Robotics)</h3><p>Hands-on hardware-in-the-loop (HIL) and field verification across healthcare/medical devices, IoT devices &amp; sensors (BLE/Wi-Fi, companion apps, firmware sync), and robotics devices (physical edge cases, telemetry, safety/fail-safe behavior, operator UX).</p></article>
+            <article class="card"><h3>Manual Exploratory &amp; New-Feature Testing</h3><p>Human-led probing of new builds, complex user journeys, and edge cases before automation scripts exist.</p></article>
+            <article class="card"><h3>Real-Device, Payment &amp; Localization Testing</h3><p>Hands-on manual verification across physical phones, TVs, headsets, regional networks, and live payment flows.</p></article>
+            <article class="card"><h3>Human-Led AI Red-Teaming &amp; Adversarial Testing</h3><p>Multi-turn manual attacks testing prompt injection, jailbreaks, agent goal hijacking, and unauthorized tool/MCP data leaks.</p></article>
+            <article class="card"><h3>Agent Harnesses, Evals &amp; Guardrails</h3><p>Turning manual test findings into automated evaluation suites and production guardrails.</p></article>
+            <article class="card"><h3>Regulated Domain UAT &amp; Compliance Sign-Off</h3><p>Human-verified user acceptance testing for banking, fintech, insurance, healthcare, and ERP/SAP releases.</p></article>
+            <article class="card"><h3>Accessibility (WCAG) &amp; Manual Business-Logic Security Testing</h3><p>Screen-reader usability audits and manual logic-flaw testing.</p></article>
+            <article class="card"><h3>Hybrid Managed QA</h3><p>Combining manual exploratory testing with AI-assisted Playwright/CI regression automation.</p></article>
+          </div>
+        </div>
+
+<div class="tab-panel" id="panel-security" role="tabpanel" aria-labelledby="tab-security" data-panel="security" hidden data-active="false">
+          <h3 id="security">Audit-Ready Architecture Built for Regulated Procurement.</h3>
+          <p class="lead">Enterprise deals stall in security review. We engineer your cloud, data, and AI pipelines to pass rigorous audits without slowing down shipping velocity.</p>
+          <div class="pillar-grid">
+            <article class="card"><h3>SOC 2 Type I &amp; Type II Readiness</h3><p>Engineering access controls, CI/CD change management, immutable logging, and audit-evidence pipelines so client apps pass CPA examinations.</p></article>
+            <article class="card"><h3>End-to-End HIPAA Compliance Engineering</h3><p>Full HIPAA-ready architecture from PHI mapping and BAAs through technical safeguards, AI/interoperability controls, and verification &amp; recovery - detailed in the compliance pipeline below.</p></article>
+            <article class="card"><h3>AI Governance &amp; Standards</h3><p>Alignment with ISO/IEC 42001 (AI Management Systems), ISO/IEC 27001, EU AI Act, NIST AI RMF, and OWASP LLM Top 10 / MITRE ATLAS.</p></article>
+            <article class="card"><h3>Privacy &amp; Financial Compliance</h3><p>GDPR, CCPA/CPRA, and PCI-DSS-aligned data architecture, private VPC/on-prem deployments, and zero-data-retention AI endpoints.</p></article>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 6: Industries -->
+    <section class="section" id="industries">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Who We Serve</p>
+          <h2>Engineered for Traditional Enterprises and Frontier Tech Alike.</h2>
+        </div>
+        <div class="toggle" role="group" aria-label="Industry track" data-industry-toggle>
+          <button class="toggle-btn" type="button" aria-pressed="true" data-track="frontier">Frontier &amp; Deep-Tech</button>
+          <button class="toggle-btn" type="button" aria-pressed="false" data-track="enterprise">Enterprise Modernization</button>
+        </div>
+        <div class="track-panel" data-track-panel="frontier" data-active="true">
+          <div class="industry-grid">
+            <article class="card"><h3>AI-Native Companies</h3><p>Embedded FDE pods for enterprise customer deployments, automated eval suites, and human-led red-teaming.</p></article>
+            <article class="card"><h3>Robotics Companies</h3><p>Hardware-in-the-loop device testing, fleet telemetry apps, companion interfaces, and vision/AI pipelines.</p></article>
+            <article class="card"><h3>Space Tech &amp; Hardware</h3><p>Mission-critical verification harnesses, computer vision, multi-platform operator apps, and strict security governance.</p></article>
+          </div>
+        </div>
+        <div class="track-panel" data-track-panel="enterprise">
+          <div class="industry-grid">
+            <article class="card"><h3>Banks &amp; Financial Services</h3><p>Governed KYC/AML triage agents, payment testing, PCI-DSS &amp; SOC 2 readiness, regulated UAT sign-off.</p></article>
+            <article class="card"><h3>Healthcare &amp; MedTech</h3><p>HIPAA-compliant AI pipelines, EHR/FHIR integrations, medical-device hardware &amp; companion-app QA.</p></article>
+            <article class="card"><h3>FMCG &amp; Retail</h3><p>Supply-chain and supplier-portal automation, omnichannel apps across every app store, demand-forecasting AI.</p></article>
+            <article class="card"><h3>Oil &amp; Gas / Industrial</h3><p>Predictive maintenance, engineering drawing intelligence, field compliance agents, and IoT/sensor QA.</p></article>
+            <article class="card"><h3>Software Agencies</h3><p>AI-native SDLC upgrades, white-label MCP/connector builds, and on-demand FDE or manual/AI QA capacity.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: Engagements -->
+    <section class="section" id="engagements">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Engagement Models</p>
+          <h2>Start Small. Prove Production Value. Scale on Demand.</h2>
+        </div>
+        <div class="tier-grid">
+          <article class="tier" data-reveal>
+            <p class="tier-index">Tier 01</p>
+            <h3>Technical Audit &amp; Architecture Sprint</h3>
+            <p class="tier-meta">2–3 Weeks</p>
+            <p>Workflow mapping, MCP/distribution feasibility, AI red-team or HIPAA/SOC 2 gap assessment, and a ranked ROI build roadmap.</p>
+          </article>
+          <article class="tier" data-reveal>
+            <p class="tier-index">Tier 02</p>
+            <h3>Production Accelerator</h3>
+            <p class="tier-meta">4–6 Weeks</p>
+            <p>Fixed-scope delivery of one live AI agent, custom MCP server, multi-platform app release, or hardware/QA verification suite in production.</p>
+          </article>
+          <article class="tier" data-reveal>
+            <p class="tier-index">Tier 03</p>
+            <h3>Forward-Deployed Engineering &amp; QA Pods</h3>
+            <p class="tier-meta">Monthly Retainer</p>
+            <p>Dedicated senior AI engineers, multi-platform builders, and QA/red-team specialists embedded directly inside client teams with Day-2 operations.</p>
+          </article>
+          <article class="tier" data-reveal>
+            <p class="tier-index">Advisory</p>
+            <h3>AI-Native SDLC Transformation &amp; Corporate Training</h3>
+            <p class="tier-meta">Workshops &amp; Retainer</p>
+            <p>Upgrading software agencies and internal engineering teams with agentic development workflows, productivity measurement, and hands-on workshops.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: Compliance pipeline -->
+    <section class="section" id="compliance">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Compliance Engineering Process</p>
+          <h2>How We Engineer HIPAA &amp; Enterprise-Compliant AI</h2>
+        </div>
+        <div class="pipeline" data-pipeline>
+          <div class="pipeline-progress" data-pipeline-progress></div>
+          <article class="pipeline-step" data-pipeline-step>
+            <span class="pipeline-dot" aria-hidden="true"></span>
+            <div class="pipeline-body">
+              <p class="step-label">Step 01</p>
+              <h3>Scope &amp; BAAs</h3>
+              <p>PHI data mapping and signed Business Associate Agreements (BAAs) across cloud hosts and zero-data-retention AI model providers.</p>
+            </div>
+          </article>
+          <article class="pipeline-step" data-pipeline-step>
+            <span class="pipeline-dot" aria-hidden="true"></span>
+            <div class="pipeline-body">
+              <p class="step-label">Step 02</p>
+              <h3>Technical Safeguards</h3>
+              <p>Unique user IDs, least-privilege RBAC, MFA, automatic logoff, AES-256 encryption at rest, TLS 1.2+ in transit, 6-year audit logs, and isolated non-PHI test environments.</p>
+            </div>
+          </article>
+          <article class="pipeline-step" data-pipeline-step>
+            <span class="pipeline-dot" aria-hidden="true"></span>
+            <div class="pipeline-body">
+              <p class="step-label">Step 03</p>
+              <h3>AI &amp; Interoperability Controls</h3>
+              <p>PHI de-identification before LLM inference and secure HL7 / FHIR EHR integrations.</p>
+            </div>
+          </article>
+          <article class="pipeline-step" data-pipeline-step>
+            <span class="pipeline-dot" aria-hidden="true"></span>
+            <div class="pipeline-body">
+              <p class="step-label">Step 04</p>
+              <h3>Verification &amp; Recovery</h3>
+              <p>Security Risk Assessments (SRA), access-control and penetration testing, backup/disaster-recovery drills, and breach-notification runbooks.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Technical &amp; Procurement FAQ</p>
+          <h2>Answers for CTOs, VPs of Engineering, and Security Teams.</h2>
+        </div>
+        <div class="faq-list" data-faq>
+          <details class="faq-item">
+            <summary>How long does it take to build a production MCP server and AI agent connectors for an existing SaaS app?</summary>
+            <p>A production-grade MCP server with auth, tool schemas, and connectors into major agent ecosystems typically ships in a 4–6 week Production Accelerator. The first 1–2 weeks map your APIs, auth boundaries, and high-ROI tools; weeks 3–5 implement the server, CLI surface, and connector adapters; the final week hardens evaluation, logging, and release controls. Scope grows if you need simultaneous connectors across many coding agents and computer-use platforms.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which AI agents and model ecosystems can gte.studio distribute my product into?</summary>
+            <p>gte.studio builds distribution into ChatGPT, OpenAI dots, Claude, Claude Duet, Claude Cowork, Claude Code, Codex, Cursor, Gemini, OpenClaw, Hermes Agent, Grok Bot, Grok Build, DeepSeek, Kimi K3, Muse, Manus, Cue, Perplexity Computer, nanoclaw, and Paperclip. Delivery usually centers on a custom MCP server plus machine-readable CLIs and schemas so those agents can discover, call, and control your product safely.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can you ship one codebase across iOS, Android, visionOS, Meta Quest, Amazon Vega OS, and desktop stores?</summary>
+            <p>Yes - gte.studio engineers shared product cores with platform-specific shells, store compliance, and release pipelines for Apple (iOS, iPadOS, visionOS, tvOS, macOS), Android and alternative stores (Google Play, Android TV, Samsung Galaxy Store, Huawei AppGallery, Amazon Appstore), spatial and TV targets (Meta Quest Horizon OS, Amazon Vega OS), plus web/SaaS, desktop apps, and Microsoft Store or B2B marketplaces. Exact shareability depends on UI depth and hardware APIs, which we define in the architecture sprint.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What does a Forward-Deployed Engineering pod from gte.studio actually do inside our team?</summary>
+            <p>An FDE pod embeds senior AI and full-stack engineers into your Slack, repositories, and private VPC to ship durable agentic systems that write back into your CRM, ERP, or internal APIs. They own architecture, implementation, human-in-the-loop approvals, eval harnesses, and Day-2 observability rather than producing strategy decks. Engagements start monthly and scale by workflow count and operating hours.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do you test AI agents for prompt injection, jailbreaks, and unauthorized MCP tool access?</summary>
+            <p>gte.studio runs human-led multi-turn red-teaming against prompt injection, jailbreaks, goal hijacking, and unauthorized tool or MCP data leaks, then converts every finding into permanent automated regression evals. We pair adversarial sessions with harness guardrails, access-control checks, and logging verification so exploits discovered once cannot silently return. Regulated releases also receive exploratory real-device and payment QA when agents touch checkout or PHI-adjacent flows.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you perform physical hardware-in-the-loop testing for medical devices, IoT sensors, and robotics?</summary>
+            <p>Yes. Hardware and device QA covers healthcare and medical devices, IoT sensors and companion apps (BLE/Wi-Fi/firmware sync), and robotics devices including telemetry, safety fail-safes, and operator UX. Testing combines hardware-in-the-loop benches, field verification, and companion-app flows that automated CI cannot reproduce. Findings feed regression suites and release gates before regulated UAT sign-off.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What AI services does gte.studio offer beyond agents and MCP distribution?</summary>
+            <p>Beyond distribution and FDE, gte.studio delivers AI development, voice and chatbots, autonomous AI agents, computer vision, generative AI / custom LLM solutions, LLM fine-tuning, NLP development, and RAG knowledge retrieval systems. Each engagement starts from a production workflow with eval criteria, data boundaries, and an operate plan - not a disconnected prototype. Services can be combined with multi-platform apps or compliance engineering when procurement requires an end-to-end scope.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does gte.studio claim existing SOC 2 or HIPAA certification for client systems?</summary>
+            <p>No. gte.studio engineers SOC 2 Type I/II-ready and HIPAA-ready architecture: access controls, BAAs, encryption, audit evidence pipelines, and zero-data-retention model boundaries - but does not claim a completed CPA attestation on your behalf. Certification remains with your auditors after evidence collection. We deliver the controls, documentation, and handoff artifacts needed to enter that examination prepared.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What does your end-to-end HIPAA-ready AI pipeline include?</summary>
+            <p>A HIPAA-ready engagement follows four steps: Scope &amp; BAAs (PHI mapping and signed BAAs across cloud hosts and zero-data-retention model providers); Technical Safeguards (unique user IDs, least-privilege RBAC, MFA, automatic logoff, AES-256 at rest, TLS 1.2+ in transit, 6-year audit logs, isolated non-PHI test environments); AI &amp; Interoperability Controls (PHI de-identification before LLM inference and secure HL7/FHIR EHR integrations); and Verification &amp; Recovery (Security Risk Assessments, access-control and penetration testing, backup/disaster-recovery drills, and breach-notification runbooks). Timelines usually start with a 2–3 week architecture sprint before a production build.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How are IP ownership and source code handled on gte.studio engagements?</summary>
+            <p>Clients retain 100% ownership of engagement work product and source code delivered under the statement of work. gte.studio does not retain a license to reuse your proprietary systems, prompts, or data models beyond the contracted engagement unless a separate open-source or shared-component agreement is signed. This ownership model is written into the SOW before implementation starts.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What is the difference between the Technical Audit Sprint and the Production Accelerator?</summary>
+            <p>The Technical Audit &amp; Architecture Sprint (2–3 weeks) maps workflows, MCP/distribution feasibility, AI red-team or HIPAA/SOC 2 gap assessment, and a ranked ROI roadmap without committing to a full build. The Production Accelerator (4–6 weeks) is a fixed-scope delivery of one live AI agent, custom MCP server, multi-platform release, or hardware/QA verification suite in production. Teams that need ongoing capacity then move to monthly Forward-Deployed Engineering and QA pods.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Who is a good fit for gte.studio versus a generalist digital agency?</summary>
+            <p>gte.studio fits CTOs, VPs of Engineering, and security leads who need production AI systems, multi-store distribution, hardware or agent QA, and compliance-ready architecture with accountable engineers - not marketing sites or prompt wrappers. Strong fits include banks, healthcare/MedTech, industrial operators, AI-native companies, robotics, and software agencies needing white-label MCP or QA capacity. If your primary need is brand creative without engineering ownership, a generalist agency is a better match.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can you support both enterprise modernization tracks and frontier deep-tech teams?</summary>
+            <p>Yes. Enterprise modernization covers banks and financial services, healthcare and MedTech, FMCG and retail, oil and gas / industrial, and software agencies with governed agents, store expansion, and audit readiness. Frontier and deep-tech covers AI-native companies, robotics, and space/hardware teams that need embedded FDE pods, HIL device testing, vision pipelines, and strict security governance. The same engineering standards apply; the industry track changes the regulatory and hardware constraints.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do we start a technical scoping call with gte.studio?</summary>
+            <p>Email gohil@gohiltechempire.com with the subject “Technical Scoping Call” and a short note on the workflow, platforms, or compliance boundary you need to ship. A 30-minute call with engineering leads covers architecture options, timelines, and clear next steps - no sales deck. If you already know you need an architecture review or a sample eval plan, use those subjects so the right preparation happens before the call.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 10: Final CTA -->
+    <section class="section final-cta" id="book">
+      <div class="container">
+        <div class="final-banner" data-reveal>
+          <div class="section-head">
+            <h2>Ready to Ship Production AI, Multi-Store Apps, or Audit-Ready Systems?</h2>
+            <p class="lead">Book a 30-minute technical scoping call directly with our engineering leads-no sales fluff, just architecture, timelines, and clear next steps.</p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:gohil@gohiltechempire.com?subject=Technical%20Scoping%20Call">Book a Technical Scoping Call</a>
+            <a class="btn btn-ghost" href="mailto:gohil@gohiltechempire.com?subject=Sample%20Architecture%20%26%20Eval%20Plan">Request a Sample Architecture &amp; Eval Plan</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION 11: Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a href="#distribution">AI Distribution</a>
+          <a href="#fde">Agentic AI &amp; FDE</a>
+          <a href="#ai-services">AI Services</a>
+          <a href="#platforms">Multi-Platform Apps</a>
+          <a href="#testing">Testing &amp; QA</a>
+          <a href="#compliance">Security &amp; Compliance</a>
+        </div>
+        <div class="footer-col">
+          <h4>Industries</h4>
+          <a href="#industries">Banks &amp; Financial Services</a>
+          <a href="#industries">Healthcare &amp; MedTech</a>
+          <a href="#industries">FMCG &amp; Retail</a>
+          <a href="#industries">Oil &amp; Gas / Industrial</a>
+          <a href="#industries">AI-Native &amp; Robotics</a>
+          <a href="#industries">Space Tech &amp; Hardware</a>
+        </div>
+        <div class="footer-col">
+          <h4>Compliance &amp; Security</h4>
+          <a href="#compliance">SOC 2 Readiness</a>
+          <a href="#compliance">HIPAA-Ready Architecture</a>
+          <a href="#compliance">ISO 42001 / 27001</a>
+          <a href="#compliance">GDPR / CCPA / PCI-DSS</a>
+          <a href="#faq">Technical FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company &amp; Contact</h4>
+          <p>gte.studio</p>
+          <a href="mailto:gohil@gohiltechempire.com">gohil@gohiltechempire.com</a>
+          <a href="mailto:gohil@gohiltechempire.com?subject=Technical%20Scoping%20Call">Book a Scoping Call</a>
+          <a href="mailto:gohil@gohiltechempire.com?subject=Architecture%20Review">Architecture Review</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 gte.studio · All rights reserved.</p>
+        <nav aria-label="Legal">
+          <a href="/privacy_policy.html">Privacy Policy</a>
+          <a href="#compliance">Security Posture</a>
+          <a href="/terms_conditions.html">Terms</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+  <script src="/v2/index2.js" defer></script>
+</body>
+</html>
