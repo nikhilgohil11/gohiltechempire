@@ -5,7 +5,7 @@ export const company = {
   name: 'Gohil Tech Empire',
   shortName: 'GTE',
   tagline: 'Software we build. Software we run.',
-  email: 'gohil@gohiltechempire.com',
+  email: 'gohil@gte.studio',
   domain: 'gohiltechempire.com',
   headquarters: 'Kuala Lumpur, Malaysia',
   coworking: 'Mumbai, India',

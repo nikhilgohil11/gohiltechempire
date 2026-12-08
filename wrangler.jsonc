@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "gohiltechempire",
+  "compatibility_date": "2026-12-02",
+  "workers_dev": true,
+  "preview_urls": true,
+  // Serve the Astro static build. Apex + www for both brand domains.
+  // Custom Domains require an exact hostname match, so each www host
+  // must be listed separately or it will not resolve / receive traffic.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "gohiltechempire.com", "custom_domain": true },
+    { "pattern": "www.gohiltechempire.com", "custom_domain": true },
+    { "pattern": "gte.studio", "custom_domain": true },
+    { "pattern": "www.gte.studio", "custom_domain": true }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
