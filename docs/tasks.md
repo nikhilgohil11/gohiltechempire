@@ -4,10 +4,10 @@ Tracked work for gohiltechempire.com / gte.studio.
 
 ## Done
 
-- [x] Promote `public/index2.html` (gte.studio landing) to the primary homepage at `/`
-  - Source of truth: `public/index.html` (synced from the index2 design)
+- [x] Promote the gte.studio landing to the primary homepage at `/`
+  - Source of truth: `public/index.html`
   - Legacy Astro homepage moved to `reference/astro-index.astro.bak` so it no longer overwrites `/` on build
-  - `/index2.html` redirects to `/`
+  - Removed the temporary `index2.html` redirect stub
 
 ## In progress / next
 
@@ -25,7 +25,6 @@ Build a proper business case-study page and surface all four owned products on t
   - [ ] dailydopamine — consumer wellness micro-content app
   - [ ] coWORX — PropTech workspace ops for Mumbai coworking
 - [ ] Wire case studies into primary landing (`public/index.html`): nav + section/preview + footer
-- [ ] Sync any shared copy back to `public/index2.html` only if we keep it as a mirror (prefer single source: `public/index.html`)
 
 ### Info still needed (per product)
 
@@ -54,4 +53,4 @@ For each of: **AI Productivity ROI Dashboard**, **Event Ticketing SaaS**, **dail
 
 - Old company site content lives in `reference/index.html` (not served).
 - Design assets for the gte.studio landing: `public/index.css`, `public/index.js`.
-- Contact: `gohil@gohiltechempire.com`
+- Contact: `gohil@gte.studio`

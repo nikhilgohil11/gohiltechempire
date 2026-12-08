@@ -34,15 +34,23 @@ To create or recreate the project:
    - Production branch: **main**
 4. Save and Deploy
 
-## Custom Domain (gohiltechempire.com)
+## Custom Domains
 
-The domain is on Cloudflare DNS, so Pages manages the records itself.
+Both brand domains are attached as Worker Custom Domains in [`wrangler.jsonc`](wrangler.jsonc):
 
-1. Pages project → Custom domains → Set up a domain
-2. Add `gohiltechempire.com`, then add `www.gohiltechempire.com`
-3. Cloudflare creates the proxied DNS records and provisions the certificate
+- `gohiltechempire.com` + `www.gohiltechempire.com`
+- `gte.studio` + `www.gte.studio`
 
-Do not add A records by hand. Pages owns these records.
+Custom Domains require an exact hostname match, so each `www` host is listed
+separately. After `npm run build`, deploy with:
+
+```bash
+npx wrangler deploy
+```
+
+Cloudflare creates the proxied DNS records and certificates on deploy. Do not
+add conflicting A/CNAME records by hand, and do not attach the same hostname to
+both a Pages project and this Worker.
 
 ## Update Content
 
@@ -50,4 +58,4 @@ Edit the landing page at `public/index.html`, with styles in `public/index.css` 
 Tracked follow-ups (including case studies) live in `docs/tasks.md`.
 Pricing, privacy, and terms are plain HTML in `public/` and are edited directly.
 
-Contact email: `gohil@gohiltechempire.com`
+Contact email: `gohil@gte.studio`

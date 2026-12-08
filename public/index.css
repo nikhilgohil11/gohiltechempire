@@ -871,6 +871,19 @@ p {
   gap: var(--space-md);
 }
 
+/* Fixed 3-up technical cards (e.g. HSG scope grid) */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+@media (max-width: 900px) {
+  .tech-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .platform-matrix {
   display: grid;
   gap: var(--space-md);
