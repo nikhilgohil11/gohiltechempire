@@ -18,21 +18,22 @@ npm run preview  # serve the built output
 - `src/pages` — optional Astro routes (styleguide); legacy homepage archived under `reference/`
 - `reference` — previous hand-written site + old Astro homepage, kept for content reference. Not built, not served.
 
-## Deploy to Cloudflare Pages
+## Deploy to Cloudflare Workers
 
-The site is hosted on Cloudflare Pages with the Git integration. Every push to `main`
-publishes a new deployment; pushes to other branches get a preview URL.
+The site is hosted on Cloudflare Workers (static assets) with Workers Builds Git
+integration. Every push to `main` publishes a new deployment.
 
-To create or recreate the project:
+Local deploy:
 
-1. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git
-2. Select the `gohiltechempire` repository
-3. Build settings:
-   - Framework preset: **Astro**
-   - Build command: **npm run build**
-   - Build output directory: **dist**
-   - Production branch: **main**
-4. Save and Deploy
+```bash
+npm run deploy   # builds Astro into dist/, then wrangler deploy
+```
+
+Workers Builds settings (dashboard → Worker → Settings → Build):
+
+- Build command: `npm run build` (optional if using Wrangler `build.command`)
+- Deploy command: `npx wrangler deploy` or `npm run deploy`
+- Production branch: `main`
 
 ## Custom Domains
 

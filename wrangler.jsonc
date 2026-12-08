@@ -5,6 +5,8 @@
   "workers_dev": true,
   "preview_urls": true,
   // Serve the Astro static build. Apex + www for both brand domains.
+  // Workers Builds CI must run `npm run build` before `wrangler deploy`
+  // so ./dist exists (set in Worker → Settings → Build).
   // Custom Domains require an exact hostname match, so each www host
   // must be listed separately or it will not resolve / receive traffic.
   "assets": {
