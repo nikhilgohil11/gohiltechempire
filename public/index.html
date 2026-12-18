@@ -192,6 +192,38 @@
   </script>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></symbol>
+    <symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></symbol>
+    <symbol id="i-shopping-bag" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></symbol>
+    <symbol id="i-credit-card" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></symbol>
+    <symbol id="i-shopping-cart" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></symbol>
+    <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></symbol>
+    <symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></symbol>
+    <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M1 12h3M20 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></symbol>
+  </svg>
   <header class="nav" data-nav>
     <div class="container nav-inner">
       <a class="brand" href="#top">
@@ -254,11 +286,11 @@
     <section class="trust" aria-label="Engineering standards">
       <div class="container">
         <ul class="trust-list">
-          <li class="trust-item"><span>01</span>100% Client IP Ownership</li>
-          <li class="trust-item"><span>02</span>SOC 2 Type I/II &amp; ISO 27001-Ready Architecture</li>
-          <li class="trust-item"><span>03</span>HIPAA BAA &amp; Zero-Data-Retention AI Pipelines</li>
-          <li class="trust-item"><span>04</span>4–6 Week Production Accelerators</li>
-          <li class="trust-item"><span>05</span>Dedicated Forward-Deployed Engineering Pods</li>
+          <li class="trust-item"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>100% Client IP Ownership</li>
+          <li class="trust-item"><svg class="ico" aria-hidden="true"><use href="#i-shield-check"/></svg>SOC 2 Type I/II &amp; ISO 27001-Ready Architecture</li>
+          <li class="trust-item"><svg class="ico" aria-hidden="true"><use href="#i-database"/></svg>HIPAA BAA &amp; Zero-Data-Retention AI Pipelines</li>
+          <li class="trust-item"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>4–6 Week Production Accelerators</li>
+          <li class="trust-item"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>Dedicated Forward-Deployed Engineering Pods</li>
         </ul>
       </div>
     </section>
@@ -272,12 +304,12 @@
         </div>
         <div class="shift-grid">
           <article class="shift-col stall" data-reveal>
-            <p class="eyebrow">Where Most Agencies Stall</p>
+            <svg class="ico ico-danger" aria-hidden="true"><use href="#i-alert-triangle"/></svg><p class="eyebrow">Where Most Agencies Stall</p>
             <h3>Pilot theater</h3>
             <p>Standalone prompt wrappers, brittle demos that never write back to your ERP/CRM, apps locked to a single store, untested AI agents leaking data, and security bolted on after launch.</p>
           </article>
           <article class="shift-col ship" data-reveal>
-            <p class="eyebrow">How gte.studio Ships</p>
+            <svg class="ico" aria-hidden="true"><use href="#i-check-circle"/></svg><p class="eyebrow">How gte.studio Ships</p>
             <h3>Production systems</h3>
             <p>Agent harnesses with automated evals, auth-secured MCP servers and CLIs that put your product inside every major AI ecosystem, real-device and hardware-in-the-loop QA, and compliance engineered from commit one.</p>
           </article>
@@ -286,7 +318,7 @@
     </section>
 
     <!-- SECTION 5: Six pillars -->
-    <section class="section" id="services">
+    <section class="section" id="services" data-hscroll="capabilities">
       <div class="container">
         <div class="section-head" data-reveal>
           <p class="eyebrow">Capabilities</p>
@@ -296,12 +328,12 @@
 
         <div class="tabs-wrap">
         <div class="tabs" role="tablist" aria-label="Practice areas" data-tabs>
-          <button class="tab-btn" role="tab" id="tab-distribution" aria-controls="panel-distribution" aria-selected="true" data-tab="distribution">AI Distribution</button>
-          <button class="tab-btn" role="tab" id="tab-fde" aria-controls="panel-fde" aria-selected="false" data-tab="fde">Agentic AI &amp; FDE</button>
-          <button class="tab-btn" role="tab" id="tab-ai" aria-controls="panel-ai" aria-selected="false" data-tab="ai">AI Services</button>
-          <button class="tab-btn" role="tab" id="tab-platforms" aria-controls="panel-platforms" aria-selected="false" data-tab="platforms">Multi-Platform Apps</button>
-          <button class="tab-btn" role="tab" id="tab-testing" aria-controls="panel-testing" aria-selected="false" data-tab="testing">Testing &amp; QA</button>
-          <button class="tab-btn" role="tab" id="tab-security" aria-controls="panel-security" aria-selected="false" data-tab="security">Security &amp; Compliance</button>
+          <button class="tab-btn" role="tab" id="tab-distribution" aria-controls="panel-distribution" aria-selected="true" data-tab="distribution"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg>AI Distribution</button>
+          <button class="tab-btn" role="tab" id="tab-fde" aria-controls="panel-fde" aria-selected="false" data-tab="fde"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>Agentic AI &amp; FDE</button>
+          <button class="tab-btn" role="tab" id="tab-ai" aria-controls="panel-ai" aria-selected="false" data-tab="ai"><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg>AI Services</button>
+          <button class="tab-btn" role="tab" id="tab-platforms" aria-controls="panel-platforms" aria-selected="false" data-tab="platforms"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg>Multi-Platform Apps</button>
+          <button class="tab-btn" role="tab" id="tab-testing" aria-controls="panel-testing" aria-selected="false" data-tab="testing"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>Testing &amp; QA</button>
+          <button class="tab-btn" role="tab" id="tab-security" aria-controls="panel-security" aria-selected="false" data-tab="security"><svg class="ico" aria-hidden="true"><use href="#i-shield-check"/></svg>Security &amp; Compliance</button>
         </div>
         </div>
 
@@ -310,29 +342,29 @@
           <p class="lead">Don't wait for users to open another browser tab. We make your existing APIs, workflows, and products discoverable, callable, and controllable across every major AI agent and model ecosystem.</p>
           <div class="pillar-grid">
             <article class="card">
-              <h3>Custom MCP Servers (Model Context Protocol)</h3>
+              <svg class="ico" aria-hidden="true"><use href="#i-link"/></svg><h3>Custom MCP Servers (Model Context Protocol)</h3>
               <p>Production-ready, auth-secured MCP servers exposing existing APIs, databases, and internal tools to AI agents.</p>
               <ul class="tags" style="margin-top:1rem"><li class="tag">MCP</li><li class="tag">Auth</li><li class="tag">Tools</li></ul>
             </article>
             <article class="card">
-              <h3>AI Agents CLI &amp; Tooling</h3>
+              <svg class="ico" aria-hidden="true"><use href="#i-terminal"/></svg><h3>AI Agents CLI &amp; Tooling</h3>
               <p>Machine-readable, agent-friendly CLIs, structured schemas, and SDKs built for autonomous coding and computer-use agents.</p>
               <ul class="tags" style="margin-top:1rem"><li class="tag">CLI</li><li class="tag">Schemas</li><li class="tag">SDK</li></ul>
             </article>
             <article class="card">
-              <h3>Frontier Chat &amp; Workspace Agent Connectors</h3>
+              <svg class="ico" aria-hidden="true"><use href="#i-message"/></svg><h3>Frontier Chat &amp; Workspace Agent Connectors</h3>
               <p>Integrations, plugins, and connectors for ChatGPT, OpenAI dots, Claude, Claude Duet, Claude Cowork, Gemini, Grok Bot, DeepSeek, and Kimi K3.</p>
               <ul class="tags" style="margin-top:1rem">
                 <li class="tag">ChatGPT</li><li class="tag">OpenAI dots</li><li class="tag">Claude</li><li class="tag">Claude Duet</li><li class="tag">Claude Cowork</li><li class="tag">Gemini</li><li class="tag">Grok Bot</li><li class="tag">DeepSeek</li><li class="tag">Kimi K3</li>
               </ul>
             </article>
             <article class="card">
-              <h3>AI Coding &amp; Developer Agent Integrations</h3>
+              <svg class="ico" aria-hidden="true"><use href="#i-code"/></svg><h3>AI Coding &amp; Developer Agent Integrations</h3>
               <p>Tooling, extensions, and rules/skills packages for Claude Code, Codex, Cursor, and Grok Build.</p>
               <ul class="tags" style="margin-top:1rem"><li class="tag">Claude Code</li><li class="tag">Codex</li><li class="tag">Cursor</li><li class="tag">Grok Build</li></ul>
             </article>
             <article class="card" style="grid-column:1/-1">
-              <h3>Autonomous &amp; Computer-Use Agent Enablement</h3>
+              <svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg><h3>Autonomous &amp; Computer-Use Agent Enablement</h3>
               <p>Native connectors, workflows, and action-ready endpoints for autonomous and computer-use agents across desktops, browsers, and long-running workflows.</p>
               <ul class="tags" style="margin-top:1rem">
                 <li class="tag">Manus</li><li class="tag">Perplexity Computer</li><li class="tag">OpenClaw</li><li class="tag">nanoclaw</li><li class="tag">Hermes Agent</li><li class="tag">Muse</li><li class="tag">Cue</li><li class="tag">Paperclip</li>
@@ -345,10 +377,10 @@
           <h3 id="fde">Senior AI Engineers Embedded Directly Inside Your Stack.</h3>
           <p class="lead">Skip 100-page strategy decks. Our Forward-Deployed Engineers join your Slack, repos, and private VPC to ship durable agentic systems that write directly back into your systems of record.</p>
           <div class="pillar-grid">
-            <article class="card"><h3>Forward-Deployed AI Engineering (FDE) Pods</h3><p>Senior engineers embedded directly inside client teams, repos, and cloud VPCs.</p></article>
-            <article class="card"><h3>Production AI Agents &amp; Durable Orchestration</h3><p>Multi-agent systems with system-of-record write-back (CRM, ERP, internal tools) and durable workflow execution.</p></article>
-            <article class="card"><h3>4–6 Week AI Solution Accelerators / PoCs</h3><p>Fixed-scope builds moving a single high-ROI workflow into live production.</p></article>
-            <article class="card"><h3>Day-2 Managed Agent Operations</h3><p>Continuous monitoring, drift detection, cost optimization, and governance after launch.</p></article>
+            <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><h3>Forward-Deployed AI Engineering (FDE) Pods</h3><p>Senior engineers embedded directly inside client teams, repos, and cloud VPCs.</p></article>
+            <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg><h3>Production AI Agents &amp; Durable Orchestration</h3><p>Multi-agent systems with system-of-record write-back (CRM, ERP, internal tools) and durable workflow execution.</p></article>
+            <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><h3>4–6 Week AI Solution Accelerators / PoCs</h3><p>Fixed-scope builds moving a single high-ROI workflow into live production.</p></article>
+            <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-activity"/></svg><h3>Day-2 Managed Agent Operations</h3><p>Continuous monitoring, drift detection, cost optimization, and governance after launch.</p></article>
           </div>
         </div>
 
@@ -356,14 +388,14 @@
           <h3 id="ai-services">Full-Spectrum Applied AI &amp; Model Engineering.</h3>
           <p class="lead">Production AI services with eval criteria, data boundaries, and an operate plan from day one.</p>
           <div class="pillar-grid">
-            <article class="card"><h3>AI Development Services</h3><p>Build ML and LLM-based intelligent systems.</p></article>
-            <article class="card"><h3>Voice and Chatbots</h3><p>AI-powered conversations.</p></article>
-            <article class="card"><h3>AI Agents</h3><p>Autonomous agents that work 24/7.</p></article>
-            <article class="card"><h3>Computer Vision</h3><p>Image and video solutions.</p></article>
-            <article class="card"><h3>Generative AI</h3><p>Custom LLM solutions.</p></article>
-            <article class="card"><h3>LLM Fine Tuning</h3><p>Tailor models to your data.</p></article>
-            <article class="card"><h3>NLP Development</h3><p>Natural language processing.</p></article>
-            <article class="card"><h3>RAG Development</h3><p>AI-powered knowledge retrieval.</p></article>
+            <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg><h3>AI Development Services</h3><p>Build ML and LLM-based intelligent systems.</p></article>
+            <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-message"/></svg><h3>Voice and Chatbots</h3><p>AI-powered conversations.</p></article>
+            <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg><h3>AI Agents</h3><p>Autonomous agents that work 24/7.</p></article>
+            <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><h3>Computer Vision</h3><p>Image and video solutions.</p></article>
+            <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg><h3>Generative AI</h3><p>Custom LLM solutions.</p></article>
+            <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg><h3>LLM Fine Tuning</h3><p>Tailor models to your data.</p></article>
+            <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><h3>NLP Development</h3><p>Natural language processing.</p></article>
+            <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-database"/></svg><h3>RAG Development</h3><p>AI-powered knowledge retrieval.</p></article>
           </div>
         </div>
 
@@ -372,27 +404,27 @@
           <p class="lead">Whether launching a net-new SaaS platform or expanding an existing product into new ecosystems, we handle engineering, store compliance, and release pipelines everywhere your users live.</p>
           <div class="platform-matrix">
             <article class="platform-row">
-              <h4>Apple Ecosystem</h4>
+              <svg class="ico" aria-hidden="true"><use href="#i-smartphone"/></svg><h4>Apple Ecosystem</h4>
               <p>Native and cross-platform apps for iOS, iPadOS, visionOS, tvOS, and macOS (Apple App Store).</p>
               <ul class="tags" style="margin-top:0.75rem"><li class="tag">iOS</li><li class="tag">iPadOS</li><li class="tag">visionOS</li><li class="tag">tvOS</li><li class="tag">macOS</li><li class="tag">Apple App Store</li></ul>
             </article>
             <article class="platform-row">
-              <h4>Android &amp; Alternative Mobile/TV Stores</h4>
+              <svg class="ico" aria-hidden="true"><use href="#i-shopping-bag"/></svg><h4>Android &amp; Alternative Mobile/TV Stores</h4>
               <p>Android (Google Play), Android TV, Samsung Galaxy Store, Huawei AppGallery, and Amazon Appstore.</p>
               <ul class="tags" style="margin-top:0.75rem"><li class="tag">Android</li><li class="tag">Google Play</li><li class="tag">Android TV</li><li class="tag">Samsung Galaxy Store</li><li class="tag">Huawei AppGallery</li><li class="tag">Amazon Appstore</li></ul>
             </article>
             <article class="platform-row">
-              <h4>Spatial, Living-Room &amp; Emerging OS</h4>
+              <svg class="ico" aria-hidden="true"><use href="#i-box"/></svg><h4>Spatial, Living-Room &amp; Emerging OS</h4>
               <p>Meta Quest (Horizon OS) spatial/VR apps and Amazon Vega OS TV/device apps.</p>
               <ul class="tags" style="margin-top:0.75rem"><li class="tag">Meta Quest</li><li class="tag">Horizon OS</li><li class="tag">Amazon Vega OS</li></ul>
             </article>
             <article class="platform-row">
-              <h4>Web, Desktop &amp; Microsoft Ecosystem</h4>
+              <svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg><h4>Web, Desktop &amp; Microsoft Ecosystem</h4>
               <p>Multi-tenant Web / SaaS platforms, native/cross-platform Desktop Apps (Windows, macOS, Linux), and Microsoft Store packaging and distribution.</p>
               <ul class="tags" style="margin-top:0.75rem"><li class="tag">Web / SaaS</li><li class="tag">Windows</li><li class="tag">macOS</li><li class="tag">Linux</li><li class="tag">Microsoft Store</li></ul>
             </article>
             <article class="platform-row">
-              <h4>B2B &amp; Ecosystem Marketplaces</h4>
+              <svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><h4>B2B &amp; Ecosystem Marketplaces</h4>
               <p>Packaging existing SaaS products for partner marketplaces plus full store compliance and release management.</p>
               <ul class="tags" style="margin-top:0.75rem"><li class="tag">Chrome Web Store</li><li class="tag">Slack</li><li class="tag">Shopify</li><li class="tag">Salesforce</li><li class="tag">Atlassian</li><li class="tag">Store Compliance</li><li class="tag">Release Management</li></ul>
             </article>
@@ -403,15 +435,15 @@
           <h3 id="testing">Human Judgment Where Automated Scripts Stop.</h3>
           <p class="lead">Automated CI catches syntax bugs - it misses physical hardware quirks, regional payment friction, and multi-turn AI exploits. We combine specialist human testers with automated evaluation harnesses.</p>
           <div class="pillar-grid">
-            <article class="card"><h3>Hardware &amp; Physical Device Testing (Healthcare, IoT &amp; Robotics)</h3><p>Hands-on hardware-in-the-loop (HIL) and field verification across healthcare/medical devices, IoT devices &amp; sensors (BLE/Wi-Fi, companion apps, firmware sync), and robotics devices (physical edge cases, telemetry, safety/fail-safe behavior, operator UX).</p></article>
-            <article class="card"><h3>Manual Exploratory &amp; New-Feature Testing</h3><p>Human-led probing of new builds, complex user journeys, and edge cases before automation scripts exist.</p></article>
-            <article class="card"><h3>Real-Device, Payment &amp; Localization Testing</h3><p>Hands-on manual verification across physical phones, TVs, headsets, regional networks, and live payment flows.</p></article>
-            <article class="card"><h3>Human-Led AI Red-Teaming &amp; Adversarial Testing</h3><p>Multi-turn manual attacks testing prompt injection, jailbreaks, agent goal hijacking, and unauthorized tool/MCP data leaks.</p></article>
-            <article class="card"><h3>Agent Harnesses, Evals &amp; Guardrails</h3><p>Turning manual test findings into automated evaluation suites and production guardrails.</p></article>
-            <article class="card"><h3>Regulated Domain UAT &amp; Compliance Sign-Off</h3><p>Human-verified user acceptance testing for banking, fintech, insurance, healthcare, and ERP/SAP releases.</p></article>
-            <article class="card"><h3>NEHR &amp; Clinical Interoperability Testing</h3><p>End-to-end validation of HL7/FHIR payloads, Synapxe SmartCMS/HSG web-service conformance, drug-inventory mappings, access-restriction/audit-log rules, and post-onboarding data-quality verification for healthcare apps and HIMS platforms.</p></article>
-            <article class="card"><h3>Accessibility (WCAG) &amp; Manual Business-Logic Security Testing</h3><p>Screen-reader usability audits and manual logic-flaw testing.</p></article>
-            <article class="card"><h3>Hybrid Managed QA</h3><p>Combining manual exploratory testing with AI-assisted Playwright/CI regression automation.</p></article>
+            <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-wrench"/></svg><h3>Hardware &amp; Physical Device Testing (Healthcare, IoT &amp; Robotics)</h3><p>Hands-on hardware-in-the-loop (HIL) and field verification across healthcare/medical devices, IoT devices &amp; sensors (BLE/Wi-Fi, companion apps, firmware sync), and robotics devices (physical edge cases, telemetry, safety/fail-safe behavior, operator UX).</p></article>
+            <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><h3>Manual Exploratory &amp; New-Feature Testing</h3><p>Human-led probing of new builds, complex user journeys, and edge cases before automation scripts exist.</p></article>
+            <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><h3>Real-Device, Payment &amp; Localization Testing</h3><p>Hands-on manual verification across physical phones, TVs, headsets, regional networks, and live payment flows.</p></article>
+            <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><h3>Human-Led AI Red-Teaming &amp; Adversarial Testing</h3><p>Multi-turn manual attacks testing prompt injection, jailbreaks, agent goal hijacking, and unauthorized tool/MCP data leaks.</p></article>
+            <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg><h3>Agent Harnesses, Evals &amp; Guardrails</h3><p>Turning manual test findings into automated evaluation suites and production guardrails.</p></article>
+            <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-shield-check"/></svg><h3>Regulated Domain UAT &amp; Compliance Sign-Off</h3><p>Human-verified user acceptance testing for banking, fintech, insurance, healthcare, and ERP/SAP releases.</p></article>
+            <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-activity"/></svg><h3>NEHR &amp; Clinical Interoperability Testing</h3><p>End-to-end validation of HL7/FHIR payloads, Synapxe SmartCMS/HSG web-service conformance, drug-inventory mappings, access-restriction/audit-log rules, and post-onboarding data-quality verification for healthcare apps and HIMS platforms.</p></article>
+            <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><h3>Accessibility (WCAG) &amp; Manual Business-Logic Security Testing</h3><p>Screen-reader usability audits and manual logic-flaw testing.</p></article>
+            <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg><h3>Hybrid Managed QA</h3><p>Combining manual exploratory testing with AI-assisted Playwright/CI regression automation.</p></article>
           </div>
         </div>
 
@@ -419,12 +451,12 @@
           <h3 id="security">Audit-Ready Architecture Built for Regulated Procurement.</h3>
           <p class="lead">Enterprise deals stall in security review. We engineer your cloud, data, and AI pipelines to pass rigorous audits without slowing down shipping velocity.</p>
           <div class="pillar-grid">
-            <article class="card"><h3>SOC 2 Type I &amp; Type II Readiness</h3><p>Engineering access controls, CI/CD change management, immutable logging, and audit-evidence pipelines so client apps pass CPA examinations.</p></article>
-            <article class="card"><h3>End-to-End HIPAA Compliance Engineering</h3><p>Full HIPAA-ready architecture from PHI mapping and BAAs through technical safeguards, AI/interoperability controls, and verification &amp; recovery - detailed in the compliance pipeline below.</p></article>
-            <article class="card"><h3>AI Governance &amp; Standards</h3><p>Alignment with ISO/IEC 42001 (AI Management Systems), ISO/IEC 27001, EU AI Act, NIST AI RMF, and OWASP LLM Top 10 / MITRE ATLAS.</p></article>
-            <article class="card"><h3>Privacy &amp; Financial Compliance</h3><p>GDPR, CCPA/CPRA, and PCI-DSS-aligned data architecture, private VPC/on-prem deployments, and zero-data-retention AI endpoints.</p></article>
+            <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-shield-check"/></svg><h3>SOC 2 Type I &amp; Type II Readiness</h3><p>Engineering access controls, CI/CD change management, immutable logging, and audit-evidence pipelines so client apps pass CPA examinations.</p></article>
+            <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><h3>End-to-End HIPAA Compliance Engineering</h3><p>Full HIPAA-ready architecture from PHI mapping and BAAs through technical safeguards, AI/interoperability controls, and verification &amp; recovery - detailed in the compliance pipeline below.</p></article>
+            <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><h3>AI Governance &amp; Standards</h3><p>Alignment with ISO/IEC 42001 (AI Management Systems), ISO/IEC 27001, EU AI Act, NIST AI RMF, and OWASP LLM Top 10 / MITRE ATLAS.</p></article>
+            <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg><h3>Privacy &amp; Financial Compliance</h3><p>GDPR, CCPA/CPRA, and PCI-DSS-aligned data architecture, private VPC/on-prem deployments, and zero-data-retention AI endpoints.</p></article>
             <article class="card" style="grid-column:1/-1">
-              <h3>Singapore NEHR, Health Information Act (HIA) &amp; Synapxe Approval Support</h3>
+              <svg class="ico" aria-hidden="true"><use href="#i-activity"/></svg><h3>Singapore NEHR, Health Information Act (HIA) &amp; Synapxe Approval Support</h3>
               <p>End-to-end technical, security, and onboarding engineering to help healthcare apps, Clinic Management Systems (CMS), and Health Information Management Systems (HIMS) achieve HIA-Compliant HIMS (HCH), SmartCMS, and Healthier SG (HSG) certification with MOH and Synapxe.</p>
               <ol class="step-list">
                 <li>
@@ -460,7 +492,7 @@
               <p style="margin-top:1rem"><a class="inline-link" href="/nehr.html">Full NEHR &amp; HIA engineering scope, 2027 deadlines, and delivery pipeline</a></p>
             </article>
             <article class="card" style="grid-column:1/-1">
-              <h3>Singapore Healthier SG (HSG) &amp; SmartCMS Certification Engineering</h3>
+              <svg class="ico" aria-hidden="true"><use href="#i-check-circle"/></svg><h3>Singapore Healthier SG (HSG) &amp; SmartCMS Certification Engineering</h3>
               <p>End-to-end engineering to help Clinic Management Systems (CMS) and healthcare apps achieve and maintain Synapxe's <strong>HSG-Compliant CMS</strong> and <strong>HIA-Compliant HIMS (HCH)</strong> badges - covering all 6 core HSG web services (Enrolment, Resident Health Plan, Referrals, Enrolment Benefits, Care Reporting, Patient Care Summary), SmartCMS CHAS/CDMP/CIDC/Screening/Vaccination/NIR/CMIS integrations, HL7 FHIR mapping, and parallel HIA compliance (NEHR Connectivity, Cyber Essentials for HIMS, Data Portability).</p>
               <ul class="tags" style="margin-top:1rem"><li class="tag">Healthier SG</li><li class="tag">HSG-Compliant CMS</li><li class="tag">HCH</li><li class="tag">SmartCMS</li><li class="tag">CHAS</li><li class="tag">HL7 FHIR</li><li class="tag">NEHR</li></ul>
               <p style="margin-top:1rem"><a class="inline-link" href="/hsg.html">Full Healthier SG certification scope, programme milestones, and dual-track pipeline</a></p>
@@ -472,20 +504,20 @@
     </section>
 
     <!-- SECTION 6: Industries -->
-    <section class="section" id="industries">
+    <section class="section" id="industries" data-hscroll="industries">
       <div class="container">
         <div class="section-head" data-reveal>
           <p class="eyebrow">Who We Serve</p>
           <h2>Engineered for Traditional Enterprises and Frontier Tech Alike.</h2>
         </div>
         <div class="industry-grid">
-          <article class="card"><h3>AI-Native &amp; Robotics</h3><p>Embedded FDE pods for enterprise customer deployments, automated eval suites, and human-led red-teaming, plus hardware-in-the-loop device testing, fleet telemetry apps, companion interfaces, and vision/AI pipelines.</p></article>
-          <article class="card"><h3>Space Tech &amp; Hardware</h3><p>Mission-critical verification harnesses, computer vision, multi-platform operator apps, and strict security governance.</p></article>
-          <article class="card"><h3>Banks &amp; Financial Services</h3><p>Governed KYC/AML triage agents, payment testing, PCI-DSS &amp; SOC 2 readiness, regulated UAT sign-off.</p></article>
-          <article class="card"><h3>Healthcare &amp; MedTech</h3><p>US HIPAA-compliant AI pipelines, Singapore NEHR / Healthier SG (Synapxe) approval &amp; HIA-compliant HIMS engineering, EHR/HL7/FHIR integrations, and medical-device hardware &amp; companion-app QA. <a class="inline-link" href="/nehr.html">Full NEHR &amp; HIA engineering scope</a>. <a class="inline-link" href="/hsg.html">Full Healthier SG certification scope</a>.</p></article>
-          <article class="card"><h3>FMCG &amp; Retail</h3><p>Supply-chain and supplier-portal automation, omnichannel apps across every app store, demand-forecasting AI.</p></article>
-          <article class="card"><h3>Oil &amp; Gas / Industrial</h3><p>Predictive maintenance, engineering drawing intelligence, field compliance agents, and IoT/sensor QA.</p></article>
-          <article class="card"><h3>Software Agencies</h3><p>AI-native SDLC upgrades, white-label MCP/connector builds, and on-demand FDE or manual/AI QA capacity.</p></article>
+          <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-cpu"/></svg><h3>AI-Native &amp; Robotics</h3><p>Embedded FDE pods for enterprise customer deployments, automated eval suites, and human-led red-teaming, plus hardware-in-the-loop device testing, fleet telemetry apps, companion interfaces, and vision/AI pipelines.</p></article>
+          <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-compass"/></svg><h3>Space Tech &amp; Hardware</h3><p>Mission-critical verification harnesses, computer vision, multi-platform operator apps, and strict security governance.</p></article>
+          <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-credit-card"/></svg><h3>Banks &amp; Financial Services</h3><p>Governed KYC/AML triage agents, payment testing, PCI-DSS &amp; SOC 2 readiness, regulated UAT sign-off.</p></article>
+          <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><h3>Healthcare &amp; MedTech</h3><p>US HIPAA-compliant AI pipelines, Singapore NEHR / Healthier SG (Synapxe) approval &amp; HIA-compliant HIMS engineering, EHR/HL7/FHIR integrations, and medical-device hardware &amp; companion-app QA. <a class="inline-link" href="/nehr.html">Full NEHR &amp; HIA engineering scope</a>. <a class="inline-link" href="/hsg.html">Full Healthier SG certification scope</a>.</p></article>
+          <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-shopping-cart"/></svg><h3>FMCG &amp; Retail</h3><p>Supply-chain and supplier-portal automation, omnichannel apps across every app store, demand-forecasting AI.</p></article>
+          <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-droplet"/></svg><h3>Oil &amp; Gas / Industrial</h3><p>Predictive maintenance, engineering drawing intelligence, field compliance agents, and IoT/sensor QA.</p></article>
+          <article class="card"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg><h3>Software Agencies</h3><p>AI-native SDLC upgrades, white-label MCP/connector builds, and on-demand FDE or manual/AI QA capacity.</p></article>
         </div>
       </div>
     </section>
@@ -499,25 +531,25 @@
         </div>
         <div class="tier-grid">
           <article class="tier" data-reveal>
-            <p class="tier-index">Tier 01</p>
+            <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><p class="tier-index">Tier 01</p>
             <h3>Technical Audit &amp; Architecture Sprint</h3>
             <p class="tier-meta">2–3 Weeks</p>
             <p>Workflow mapping, MCP/distribution feasibility, AI red-team or HIPAA/SOC 2 gap assessment, and a ranked ROI build roadmap.</p>
           </article>
           <article class="tier" data-reveal>
-            <p class="tier-index">Tier 02</p>
+            <svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg><p class="tier-index">Tier 02</p>
             <h3>Production Accelerator</h3>
             <p class="tier-meta">4–6 Weeks</p>
             <p>Fixed-scope delivery of one live AI agent, custom MCP server, multi-platform app release, or hardware/QA verification suite in production.</p>
           </article>
           <article class="tier" data-reveal>
-            <p class="tier-index">Tier 03</p>
+            <svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><p class="tier-index">Tier 03</p>
             <h3>Forward-Deployed Engineering &amp; QA Pods</h3>
             <p class="tier-meta">Monthly Retainer</p>
             <p>Dedicated senior AI engineers, multi-platform builders, and QA/red-team specialists embedded directly inside client teams with Day-2 operations.</p>
           </article>
           <article class="tier" data-reveal>
-            <p class="tier-index">Advisory</p>
+            <svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><p class="tier-index">Advisory</p>
             <h3>AI-Native SDLC Transformation &amp; Corporate Training</h3>
             <p class="tier-meta">Workshops &amp; Retainer</p>
             <p>Upgrading software agencies and internal engineering teams with agentic development workflows, productivity measurement, and hands-on workshops.</p>
