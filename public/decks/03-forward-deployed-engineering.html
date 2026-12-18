@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>gte.studio 03 · Forward-deployed engineering</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"><style>body { font-family: 'Inter', Arial, sans-serif; color: #E9EDE8; }
+section { padding: 108px 128px 140px; background: #07080A; color: #E9EDE8; display: flex; flex-direction: column; gap: 32px; box-sizing: border-box; }
+section.alt { background: #0E1114; }
+section.accent { background: #10B981; }
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; color: #F2F4EF; margin: 0; }
+h1 { font-size: 96px; font-weight: 700; line-height: 1.0; letter-spacing: -2px; }
+h2 { font-size: 60px; font-weight: 700; line-height: 1.08; letter-spacing: -1px; }
+h3 { font-size: 30px; font-weight: 600; line-height: 1.2; }
+p { font-size: 24px; line-height: 1.42; color: #AEB8B4; margin: 0; }
+.hd { display: flex; flex-direction: column; gap: 14px; }
+.hd .eyebrow { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; letter-spacing: 3px; color: #10B981; }
+.hd .lede { font-size: 26px; color: #C3CBC8; }
+.accent h2 { color: #06110D; }
+.accent .hd .eyebrow { color: #06110D; }
+.accent .hd .lede { color: #0B2A1F; }
+.accent .foot p { color: #0B2A1F; }
+.tag { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; letter-spacing: 2px; color: #10B981; }
+.muted { color: #7F8A86; }
+.body { display: flex; flex-direction: column; gap: 24px; }
+.row { display: flex; flex-direction: row; gap: 24px; }
+.card { background: #12161A; border: 2px solid #1F2A26; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box; }
+.card.hi { border: 2px solid #10B981; background: #0D1A15; }
+.card h3 { color: #F2F4EF; }
+.card .desc { color: #AEB8B4; }
+.ico { width: 44px; height: 44px; color: #10B981; }
+.num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 60px; font-weight: 700; line-height: 1.0; color: #10B981; }
+.big { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 112px; font-weight: 700; line-height: 1.0; color: #10B981; letter-spacing: -2px; }
+.chips { display: flex; flex-direction: row; flex-wrap: wrap; gap: 12px; }
+.chip { font-size: 24px; color: #DCE3DF; background: #161C1F; border: 2px solid #24302C; border-radius: 999px; padding: 6px 20px; }
+.chip.on { color: #06110D; background: #10B981; border: 2px solid #10B981; }
+.band { display: flex; flex-direction: row; flex-wrap: wrap; gap: 12px; }
+.band .chip { color: #C9F2E2; background: #0D1A15; border: 2px solid #1C4636; }
+.accent .band .chip { color: #06110D; background: #34CF9A; border: 2px solid #06110D; }
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; flex-direction: row; justify-content: space-between; }
+.foot p { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: #6F7B77; letter-spacing: 1px; }
+.arrow { display: flex; align-items: center; justify-content: center; width: 56px; flex: none; }
+.arrow x-shape { width: 48px; height: 26px; background: #10B981; }
+.flowc { flex: 1; }
+.rail { display: flex; flex-direction: row; align-items: center; }
+.dot { width: 28px; height: 28px; border-radius: 14px; background: #10B981; flex: none; }
+.dot.ring { background: #07080A; border: 4px solid #10B981; box-sizing: border-box; }
+.line { flex: 1; height: 4px; background: #22302B; }
+.tlc { flex: 1; display: flex; flex-direction: column; gap: 14px; padding-right: 20px; }
+.date { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: #10B981; letter-spacing: 1px; }
+.tier { flex: 1; display: flex; flex-direction: column; gap: 0px; }
+.tier .card { border-radius: 20px 20px 0 0; }
+.step1 { height: 28px; background: #0F3A2B; border-radius: 0 0 14px 14px; }
+.step2 { height: 60px; background: #137452; border-radius: 0 0 14px 14px; }
+.step3 { height: 92px; background: #10B981; border-radius: 0 0 14px 14px; }
+.dur { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 700; color: #10B981; line-height: 1.05; }
+.tier ul { margin: 0; padding-left: 28px; }
+.tier li { font-size: 24px; line-height: 1.4; color: #C3CBC8; }
+.track { width: 760px; height: 36px; background: #161C1F; border-radius: 18px; overflow: hidden; flex: none; }
+.fill { height: 36px; background: #10B981; border-radius: 18px; }
+.blabel { width: 380px; flex: none; }
+.bval { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 700; color: #F2F4EF; width: 120px; flex: none; }
+.layer { display: flex; flex-direction: row; align-items: center; gap: 28px; background: #12161A; border: 2px solid #1F2A26; border-left: 8px solid #10B981; border-radius: 16px; padding: 20px 28px; box-sizing: border-box; }
+.layer .tag { width: 220px; flex: none; }
+.layer .txt { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.crow { display: flex; flex-direction: row; gap: 16px; align-items: flex-start; }
+.crow x-icon { width: 32px; height: 32px; flex: none; color: #10B981; }
+.crow.bad x-icon { color: #E58A5C; }
+.ctitle { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; letter-spacing: 2px; }
+.hubcol { width: 470px; height: 500px; display: flex; flex-direction: column; justify-content: space-between; flex: none; }
+.hubcol.l { align-items: flex-end; }
+.hubchip { height: 62px; display: flex; flex-direction: row; align-items: center; gap: 14px; padding: 0 22px; background: #12161A; border: 2px solid #24302C; border-radius: 14px; box-sizing: border-box; }
+.hubchip p { color: #E9EDE8; white-space: nowrap; }
+.hubchip .k { font-family: 'JetBrains Mono', 'Courier New', monospace; color: #10B981; }
+.core { width: 320px; height: 320px; border-radius: 160px; border: 3px solid #10B981; background: #0D1F18; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; flex: none; box-sizing: border-box; padding: 36px; }
+.core p { text-align: center; }
+.core h3 { text-align: center; }
+.term { background: #0B0E10; border: 2px solid #1F2A26; border-radius: 16px; padding: 24px 28px; display: flex; flex-direction: column; gap: 6px; }
+.term p { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: #9FE7C9; }
+.accent .arrow x-shape { background: #06110D; }
+.line.end { background: transparent; }
+.note { font-size: 24px; color: #7F8A86; }
+.accent .note { color: #0B2A1F; }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0px); } }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+.in { animation: rise 560ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 80ms); }
+.fd { animation: fadein 800ms ease-out both; animation-delay: calc(var(--i) * 80ms); }
+
+section { position: relative; }
+
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; }
+#stage > section { position: absolute; inset: 0; width: 1920px; height: 1080px; display: none; overflow: hidden; }
+#stage > section.on { display: flex; }
+#stage > section.on.go-next { animation: pushN 420ms cubic-bezier(.2,.7,.2,1) both; }
+#stage > section.on.go-prev { animation: pushP 420ms cubic-bezier(.2,.7,.2,1) both; }
+@keyframes pushN { from { transform: translateX(6%); opacity: .2; } to { transform: none; opacity: 1; } }
+@keyframes pushP { from { transform: translateX(-6%); opacity: .2; } to { transform: none; opacity: 1; } }
+section aside { display: none; }
+x-shape { display: block; clip-path: polygon(0 30%, 62% 30%, 62% 0, 100% 50%, 62% 100%, 62% 70%, 0 70%); }
+svg.xi { display: block; flex: none; }
+.ico { width: 44px; height: 44px; }
+#bar { position: fixed; left: 0; right: 0; bottom: 0; height: 44px; display: flex; align-items: center; justify-content: center; gap: 16px;
+  font: 14px/1 -apple-system, Helvetica, Arial, sans-serif; color: #AEB8B4; background: rgba(0,0,0,.55); opacity: 0; transition: opacity .25s; z-index: 5; }
+body:hover #bar, #bar:focus-within { opacity: 1; }
+#bar button { background: #12161A; color: #E9EDE8; border: 1px solid #24302C; border-radius: 8px; padding: 6px 14px; font: inherit; cursor: pointer; }
+#prog { position: fixed; left: 0; top: 0; height: 3px; background: #10B981; transition: width .3s; z-index: 6; }
+#notes { position: fixed; left: 0; right: 0; bottom: 44px; max-height: 30%; overflow: auto; display: none; padding: 16px 24px; z-index: 5;
+  font: 15px/1.45 -apple-system, Helvetica, Arial, sans-serif; color: #E9EDE8; background: rgba(10,14,13,.94); border-top: 1px solid #24302C; }
+body.shownotes #notes { display: block; }
+/* gte-responsive-v1 */
+
+.crow x-icon, .crow svg.xi { width: 32px; height: 32px; flex: none; color: #10B981; }
+.crow.bad x-icon, .crow.bad svg.xi { color: #E58A5C; }
+svg.xi { display: block; flex: none; width: 44px; height: 44px; color: #10B981; }
+.ico { width: 44px; height: 44px; flex: none; }
+.dense .card .ico { width: 40px; height: 40px; }
+.foot { position: absolute; left: 128px; right: 128px; bottom: 52px; width: auto; display: flex; flex-direction: row; justify-content: space-between; }
+@media (hover: none), (pointer: coarse) { #bar { opacity: 0.9; } }
+@media (max-width: 768px) {
+  html, body { overflow: auto; height: auto; background: #07080A; }
+  #stage { position: static; width: 100%; height: auto; transform: none !important; }
+  #stage > section { position: relative; width: 100%; height: auto; min-height: 100svh; padding: 36px 20px 84px; gap: 20px; overflow: visible; }
+  .row { flex-direction: column !important; gap: 16px !important; }
+  [style*="grid-template-columns"] { grid-template-columns: 1fr !important; gap: 16px !important; }
+  h1 { font-size: 38px; letter-spacing: -1px; }
+  h2 { font-size: 28px; letter-spacing: -0.5px; }
+  h3 { font-size: 20px; }
+  p, .hd .lede, .tier li, .chip, .tag, .hd .eyebrow, .date, .note, .term p, .ctitle { font-size: 16px; }
+  .num { font-size: 36px; }
+  .big { font-size: 56px; }
+  .dur { font-size: 28px; }
+  .bval { font-size: 24px; width: auto; }
+  .track { width: 100%; height: 24px; }
+  .fill { height: 24px; }
+  .blabel { width: 100%; }
+  .layer { flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px; }
+  .layer .tag { width: auto; }
+  .hubcol { width: 100%; height: auto; gap: 10px; }
+  .hubcol.l { align-items: stretch; }
+  .hubchip { height: auto; padding: 10px 14px; }
+  .hubchip p { white-space: normal; }
+  .core { width: 200px; height: 200px; padding: 20px; margin: 0 auto; }
+  .arrow { transform: rotate(90deg); width: 100%; height: 36px; }
+  .tlc { padding-right: 0; }
+  .rail { display: none; }
+  svg.fd { max-width: 100%; height: auto; }
+  svg.fd[width="150"] { display: none; }
+  .foot { position: static; width: 100%; margin-top: auto; padding-top: 16px; flex-wrap: wrap; gap: 8px; }
+  .foot p { font-size: 13px; }
+  #bar { height: auto; padding: 8px 10px; gap: 8px; flex-wrap: wrap; opacity: 1; }
+  #bar button { padding: 6px 10px; font-size: 13px; }
+}
+
+@media print { html, body { overflow: visible; height: auto; background: #fff; } #bar, #prog, #notes { display: none !important; }
+  #stage { position: static; transform: none !important; } #stage > section { position: relative; display: flex !important; page-break-after: always; animation: none !important; }
+  .in, .fd { animation: none !important; } @page { size: 1920px 1080px; margin: 0; } }
+</style></head><body><div id="prog"></div><div id="stage">
+<section id="cover">
+<div class="row" style="align-items:center;gap:48px;flex:1"><div style="flex:1;display:flex;flex-direction:column;gap:28px"><p class="tag in" style="--i:0">GTE.STUDIO · 03 · FORWARD-DEPLOYED ENGINEERING</p><h1 class="in" style="--i:1">Senior AI engineers inside your stack</h1><p class="lede in" style="--i:2;font-size:30px;color:#C3CBC8">Move from brittle AI pilots to durable production workflows.</p><div class="chips"><p class="chip">Direct integration</p><p class="chip">Production longevity</p><p class="chip">GitHub/GitLab · Private VPC</p><p class="chip">No vendor lock-in</p></div></div><svg class="fd" style="--i:2;flex:none" width="600" height="600" viewBox="0 0 600 600" aria-label="Orbit drawing: one core with connected service nodes"><circle cx="300" cy="300" r="280" fill="none" stroke="#1C2A25" stroke-width="2"/><circle cx="300" cy="300" r="200" fill="none" stroke="#1F3029" stroke-width="2"/><circle cx="300" cy="300" r="120" fill="none" stroke="#24372F" stroke-width="2"/><line x1="300" y1="300" x2="300" y2="20" stroke="#1B3B2F" stroke-width="2"/><line x1="300" y1="300" x2="519" y2="125" stroke="#1B3B2F" stroke-width="2"/><line x1="300" y1="300" x2="573" y2="362" stroke="#1B3B2F" stroke-width="2"/><line x1="300" y1="300" x2="421" y2="552" stroke="#1B3B2F" stroke-width="2"/><line x1="300" y1="300" x2="179" y2="552" stroke="#1B3B2F" stroke-width="2"/><line x1="300" y1="300" x2="27" y2="362" stroke="#1B3B2F" stroke-width="2"/><line x1="300" y1="300" x2="81" y2="125" stroke="#1B3B2F" stroke-width="2"/><line x1="300" y1="300" x2="441" y2="159" stroke="#1B3B2F" stroke-width="2"/><line x1="300" y1="300" x2="441" y2="441" stroke="#1B3B2F" stroke-width="2"/><line x1="300" y1="300" x2="159" y2="441" stroke="#1B3B2F" stroke-width="2"/><line x1="300" y1="300" x2="159" y2="159" stroke="#1B3B2F" stroke-width="2"/><circle cx="300" cy="20" r="20" fill="#07080A" stroke="#10B981" stroke-width="4"/><circle cx="519" cy="125" r="20" fill="#07080A" stroke="#10B981" stroke-width="4"/><circle cx="573" cy="362" r="20" fill="#07080A" stroke="#10B981" stroke-width="4"/><circle cx="421" cy="552" r="20" fill="#07080A" stroke="#10B981" stroke-width="4"/><circle cx="179" cy="552" r="20" fill="#07080A" stroke="#10B981" stroke-width="4"/><circle cx="27" cy="362" r="20" fill="#07080A" stroke="#10B981" stroke-width="4"/><circle cx="81" cy="125" r="20" fill="#07080A" stroke="#10B981" stroke-width="4"/><circle cx="441" cy="159" r="12" fill="#07080A" stroke="#10B981" stroke-width="4"/><circle cx="441" cy="441" r="12" fill="#07080A" stroke="#10B981" stroke-width="4"/><circle cx="159" cy="441" r="12" fill="#07080A" stroke="#10B981" stroke-width="4"/><circle cx="159" cy="159" r="12" fill="#07080A" stroke="#10B981" stroke-width="4"/><circle cx="300" cy="300" r="64" fill="#10B981"/><circle cx="300" cy="300" r="28" fill="#07080A"/></svg></div>
+<div class="foot"><p>gte.studio · Confidential</p><p>03 FDE · 01 / 07</p></div>
+<aside>Every slide header in the old deck said GOHIL TECH EMPIRE [FDE]. The brand is now gte.studio throughout.</aside>
+</section>
+<section id="compare" class="alt">
+<div class="hd"><p class="eyebrow in" style="--i:0">CONSULTING VS. FDE</p><h2 class="in" style="--i:1">Slide decks don’t ship. Embedded engineers do.</h2></div><div class="row" style="align-items:stretch;gap:0px"><div class="card in" style="--i:3;flex:1;gap:18px"><p class="ctitle" style="color:#E58A5C">TRADITIONAL CONSULTING</p><div class="crow bad"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><p style="color:#AEB8B4">Months of discovery workshops and roadmaps</p></div><div class="crow bad"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><p style="color:#AEB8B4">Standalone demos on outside infrastructure</p></div><div class="crow bad"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><p style="color:#AEB8B4">No write-back to core systems</p></div><div class="crow bad"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><p style="color:#AEB8B4">No regression tests or golden datasets</p></div><div class="crow bad"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><p style="color:#AEB8B4">Fragile prototypes handed over without support</p></div></div><div class="arrow fd" style="--i:4" style="width:80px"><x-shape kind="arrow-right"></x-shape></div><div class="card hi in" style="--i:5;flex:1;gap:18px"><p class="ctitle" style="color:#10B981">FORWARD-DEPLOYED ENGINEERING</p><div class="crow"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><p style="color:#DCE3DF">In your Slack, repos and VPC within 48 hours of sign-off</p></div><div class="crow"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><p style="color:#DCE3DF">Production deployments in your AWS, GCP, Azure or on-prem</p></div><div class="crow"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><p style="color:#DCE3DF">Verified write-back to ERP, CRM and databases</p></div><div class="crow"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><p style="color:#DCE3DF">Eval-first harnesses with regression gates</p></div><div class="crow"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><p style="color:#DCE3DF">Day-2 monitoring for drift, latency and token cost</p></div></div></div>
+<div class="foot"><p>gte.studio · Confidential</p><p>03 FDE · 02 / 07</p></div>
+<aside>48 hours of contract sign-off is now used on every slide; the closing slide used to say 48 hours of scoping.</aside>
+</section>
+<section id="pillars">
+<div class="hd"><p class="eyebrow in" style="--i:0">END-TO-END EXECUTION</p><h2 class="in" style="--i:1">From architecture through Day-2 operations</h2></div><div class="row" style="gap:0px;align-items:stretch"><div class="card flowc in" style="--i:3"><p class="num">01</p><h3>FDE pods</h3><p class="desc">Senior AI engineers and architects in your Slack or Teams, repos and VPC.</p></div><div class="arrow fd" style="--i:4"><x-shape kind="arrow-right"></x-shape></div><div class="card flowc in" style="--i:4"><p class="num">02</p><h3>Durable agent orchestration</h3><p class="desc">State-machine agents, ACID transactional write-back to CRM/ERP, human approval gates.</p></div><div class="arrow fd" style="--i:5"><x-shape kind="arrow-right"></x-shape></div><div class="card flowc in" style="--i:5"><p class="num">03</p><h3>4–6 week accelerators</h3><p class="desc">Telemetry mapping, eval calibration and one high-ROI workflow shipped to production.</p></div><div class="arrow fd" style="--i:6"><x-shape kind="arrow-right"></x-shape></div><div class="card flowc hi in" style="--i:6"><p class="num">04</p><h3>Day-2 managed operations</h3><p class="desc">Observability, prompt drift detection, sub-second latency &amp; token cost tuning.</p></div></div>
+<div class="foot"><p>gte.studio · Confidential</p><p>03 FDE · 03 / 07</p></div>
+<aside>Old wording said continuous 24/7 observability and formal enterprise SLAs. Check: SLA hours are set per contract; confirm whether 24/7 cover exists before saying it.</aside>
+</section>
+<section id="arch" class="alt">
+<div class="hd"><p class="eyebrow in" style="--i:0">ARCHITECTURE</p><h2 class="in" style="--i:1">Reliable, auditable, private by design</h2></div><div class="body" style="gap:16px;align-items:center"><div class="layer in" style="--i:3;width:1340px"><p class="tag">TIER 4 · ISOLATION</p><div class="txt"><h3>Deployment &amp; security boundary</h3><p>Your AWS/GCP/Azure VPC or air-gapped on-prem; ZDR endpoints; supports SOC 2, HIPAA &amp; ISO 42001.</p></div></div><div class="layer in" style="--i:4;width:1448px"><p class="tag">TIER 3 · INTEGRITY</p><div class="txt"><h3>Evals, guardrails &amp; red-team harness</h3><p>PII/PHI redaction, OWASP LLM guardrails, hallucination &amp; semantic consistency gates.</p></div></div><div class="layer in" style="--i:5;width:1556px"><p class="tag">TIER 2 · EXECUTION</p><div class="txt"><h3>Orchestration &amp; durable execution</h3><p>State machines, checkpoints, distributed queues, exponential backoff, human escalation.</p></div></div><div class="layer in" style="--i:6;width:1664px"><p class="tag">TIER 1 · FOUNDATION</p><div class="txt"><h3>Systems of record</h3><p>SAP, Salesforce, Postgres, Snowflake and your APIs.</p></div></div></div>
+<div class="foot"><p>gte.studio · Confidential</p><p>03 FDE · 04 / 07</p></div>
+<aside>Old wording: designed to satisfy SOC 2, HIPAA and ISO 42001. Auditors decide; we design to support the audit.</aside>
+</section>
+<section id="sectors">
+<div class="hd"><p class="eyebrow in" style="--i:0">WHERE FDE PODS FIT</p><h2 class="in" style="--i:1">Best-fit workflows across five sectors</h2><p class="lede in" style="--i:2">Reference architectures for regulated enterprises and fast-moving tech builders.</p></div><div style="display:grid;grid-template-columns:repeat(5, 1fr);gap:24px"><div class="card in" style="--i:3;"><svg class="xi ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><h3>Banking &amp; finance</h3><p class="desc">KYC/AML triage agents, credit-memo extraction, debt-covenant tracking.</p></div><div class="card in" style="--i:4;"><svg class="xi ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><h3>FMCG &amp; supply chain</h3><p class="desc">3-way PO/invoice matching, shipping exceptions, vendor portals with ERP write-back.</p></div><div class="card in" style="--i:5;"><svg class="xi ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><h3>Industrial &amp; energy</h3><p class="desc">Field maintenance agents, HSE incident reports, CAD &amp; P&amp;ID schematic intelligence.</p></div><div class="card in" style="--i:6;"><svg class="xi ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><h3>AI-native scaleups</h3><p class="desc">Customer deployment pods, tenant data partitioning, rate-limiting &amp; cost allocation.</p></div><div class="card in" style="--i:7;"><svg class="xi ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><h3>Agencies &amp; integrators</h3><p class="desc">AI-native SDLC scaffolding, automated PR review, code-smell &amp; unit test pipelines.</p></div></div>
+<div class="foot"><p>gte.studio · Confidential</p><p>03 FDE · 05 / 07</p></div>
+<aside>Old subtitle said proven production implementations. Until there are named case studies, call these best-fit use cases or reference architectures, as the site plan does.</aside>
+</section>
+<section id="tiers" class="alt">
+<div class="hd"><p class="eyebrow in" style="--i:0">COMMERCIAL TIERS</p><h2 class="in" style="--i:1">Start small. Prove velocity. Scale on demand.</h2></div><div class="row" style="align-items:flex-end"><div class="tier in" style="--i:3"><div class="card"><p class="tag">TIER 1</p><p class="dur">2–3 weeks</p><h3>Technical audit &amp; workflow sprint</h3><ul><li>Workflow telemetry audit</li><li>Synthetic eval benchmark</li><li>Data readiness and ROI roadmap</li></ul></div><div class="step1"></div></div><div class="tier in" style="--i:4"><div class="card hi"><p class="tag">TIER 2 · START HERE</p><p class="dur">4–6 weeks</p><h3>Production accelerator</h3><ul><li>One live agent in your VPC</li><li>Write-back, eval harness, handoff</li></ul></div><div class="step2"></div></div><div class="tier in" style="--i:5"><div class="card"><p class="tag">TIER 3</p><p class="dur">Monthly</p><h3>Forward-deployed pods</h3><ul><li>Lead Architect + AI Systems + FDE pod</li><li>Continuous delivery and Day-2 ops</li><li>Enterprise SLA, hours set per contract</li></ul></div><div class="step3"></div></div></div>
+<div class="foot"><p>gte.studio · Confidential</p><p>03 FDE · 06 / 07</p></div>
+<aside>Old Tier 3 said round-the-clock enterprise SLA maintenance. Check: confirm support hours.</aside>
+</section>
+<section id="cta" class="accent">
+<div class="hd"><p class="eyebrow in" style="--i:0">NEXT STEPS</p><h2 class="in" style="--i:1">Your first production agent in 4–6 weeks</h2></div><div class="row" style="gap:0px;align-items:stretch"><div class="card flowc in" style="--i:3"><p class="num">01</p><h3>30-min scoping</h3><p class="desc">With a principal forward-deployed engineer.</p></div><div class="arrow fd" style="--i:4"><x-shape kind="arrow-right"></x-shape></div><div class="card flowc in" style="--i:4"><p class="num">02</p><h3>Proposal in 48 hours</h3><p class="desc">Milestones, acceptance evals, latency and accuracy targets, pricing.</p></div><div class="arrow fd" style="--i:5"><x-shape kind="arrow-right"></x-shape></div><div class="card flowc in" style="--i:5"><p class="num">03</p><h3>Embedded in 48 hours</h3><p class="desc">Within 48 hours of contract sign-off: channels, IAM, VPC and repo access.</p></div></div><div class="band in" style="--i:7"><p class="chip">You own all code and harnesses</p><p class="chip">Book a call: calendar.app.google/JAsJNJXf5roxGfhd9 · gohil@gte.studio</p></div>
+<div class="foot"><p>gte.studio · Confidential</p><p>03 FDE · 07 / 07</p></div>
+</section>
+</div><div id="notes"></div><div id="bar"><button id="prev" aria-label="Previous slide">‹ Prev</button><span id="cnt"></span><button id="next" aria-label="Next slide">Next ›</button><button id="nt">Notes (N)</button><button id="fs">Full screen (F)</button></div><script>
+(function(){
+  var st = document.getElementById('stage'), S = [].slice.call(st.children), i = 0, prog = document.getElementById('prog'),
+      cnt = document.getElementById('cnt'), notes = document.getElementById('notes');
+  function fit(){ if (innerWidth <= 768) { st.style.transform = 'none'; return; } var k = Math.min(innerWidth/1920, innerHeight/1080); st.style.transform = 'scale('+k+') translate(-50%,-50%)'; }
+  function show(n, dir){
+    n = Math.max(0, Math.min(S.length-1, n));
+    S.forEach(function(s){ s.classList.remove('on','go-next','go-prev'); });
+    var s = S[n]; void s.offsetWidth; s.classList.add('on'); if (dir) s.classList.add(dir > 0 ? 'go-next' : 'go-prev');
+    i = n; prog.style.width = (100*(n+1)/S.length)+'%'; cnt.textContent = (n+1)+' / '+S.length;
+    var a = s.querySelector('aside'); notes.textContent = a ? a.textContent : 'No speaker notes on this slide.';
+    history.replaceState(null, '', '#'+(n+1));
+  }
+  function go(d){ if (i+d >= 0 && i+d < S.length) show(i+d, d); }
+  addEventListener('resize', fit);
+  addEventListener('keydown', function(e){
+    if (['ArrowRight','ArrowDown','PageDown',' ','Enter'].indexOf(e.key) >= 0) { e.preventDefault(); go(1); }
+    else if (['ArrowLeft','ArrowUp','PageUp','Backspace'].indexOf(e.key) >= 0) { e.preventDefault(); go(-1); }
+    else if (e.key === 'Home') show(0, -1); else if (e.key === 'End') show(S.length-1, 1);
+    else if (e.key === 'n' || e.key === 'N') document.body.classList.toggle('shownotes');
+    else if (e.key === 'f' || e.key === 'F') { if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
+  });
+  document.getElementById('prev').onclick = function(){ go(-1); };
+  document.getElementById('next').onclick = function(){ go(1); };
+  document.getElementById('nt').onclick = function(){ document.body.classList.toggle('shownotes'); };
+  document.getElementById('fs').onclick = function(){ document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); };
+  st.addEventListener('click', function(e){ go(e.clientX < innerWidth/3 ? -1 : 1); });
+  var x0 = null; addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+  addEventListener('touchend', function(e){ if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); x0 = null; });
+  fit(); var h = parseInt(location.hash.slice(1), 10); show(h > 0 ? h-1 : 0, 0);
+})();
+</script></body></html>
