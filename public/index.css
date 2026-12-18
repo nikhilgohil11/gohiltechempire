@@ -337,6 +337,49 @@ p {
   font-size: var(--text-small);
 }
 
+/* Line icons (Feather-style, same language as the capability decks).
+   Glyphs live in the sprite at the top of <body>; use as
+   <svg class="ico" aria-hidden="true"><use href="#i-name"/></svg> */
+.ico {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: none;
+  margin-bottom: var(--space-md);
+  color: var(--accent);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ico-danger {
+  color: var(--danger);
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tab-btn .ico {
+  width: 1rem;
+  height: 1rem;
+  margin-bottom: 0;
+  color: currentColor;
+}
+
+.tab-btn[aria-selected='true'] .ico {
+  color: var(--accent);
+}
+
+.trust-item .ico {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
 /* Numbered sub-steps inside a card, e.g. the NEHR approval track */
 .step-list {
   display: grid;
@@ -1037,6 +1080,12 @@ p {
   border-radius: var(--radius-lg);
 }
 
+.pipeline-body .ico {
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-bottom: 0.6rem;
+}
+
 .pipeline-body .step-label {
   color: var(--text-dim);
   font-family: var(--font-mono);
@@ -1317,4 +1366,220 @@ p {
   .section {
     scroll-margin-top: calc(var(--nav-h) + 0.75rem);
   }
+}
+
+/* ---- Horizontal scroll ----
+   Built by index.js from the tabbed Capabilities panels and the Who We Serve
+   grid. data-mode="pin": section pins and vertical scroll drives a horizontal
+   track. data-mode="swipe" (default, mobile, reduced motion): native
+   scroll-snap carousel. */
+[data-hscroll='capabilities'][data-enhanced] > .container > .tabs-wrap,
+[data-hscroll='capabilities'][data-enhanced] > .container > .tab-panel {
+  display: none !important;
+}
+
+.hs {
+  position: relative;
+  border-top: 1px solid var(--hairline);
+}
+
+.hs-pin {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--space-md);
+}
+
+.hs[data-mode='pin'] .hs-pin {
+  height: calc(100vh - var(--nav-h));
+  height: calc(100svh - var(--nav-h));
+  overflow: hidden;
+}
+
+.hs-top {
+  flex: none;
+  margin-bottom: var(--space-md);
+}
+
+.hs-top .tabs-wrap {
+  margin-bottom: 0;
+}
+
+.hs-top .tabs {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  margin-bottom: 0;
+  scrollbar-width: none;
+}
+
+.hs-top .tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.hs-top .tab-btn {
+  flex: 0 0 auto;
+}
+
+.hs-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.hs-track {
+  display: flex;
+  height: 100%;
+  will-change: transform;
+}
+
+.hs-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.hs-slide > .container {
+  padding-block: var(--space-sm);
+}
+
+.hs-slide h3 {
+  margin-bottom: var(--space-sm);
+}
+
+.hs-slide .lead {
+  margin-bottom: var(--space-lg);
+}
+
+/* Compact cards so a whole practice area fits one screen */
+.hs-slide .pillar-grid,
+.hs-slide .platform-matrix {
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-sm);
+}
+
+@media (min-width: 800px) {
+  .hs-slide.hs-cols-4 .pillar-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.hs-slide .card,
+.hs-slide .platform-row {
+  padding: var(--space-md);
+}
+
+.hs-slide .card .ico {
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-bottom: var(--space-sm);
+}
+
+.hs-slide .card h3 {
+  margin-bottom: 0.35rem;
+  font-size: clamp(1rem, 0.9rem + 0.35vw, 1.2rem);
+}
+
+.hs-slide .card p,
+.hs-slide .platform-row p {
+  font-size: clamp(0.75rem, 1.55vh, 0.875rem);
+  line-height: 1.45;
+}
+
+.hs-slide .card .tags {
+  margin-top: 0.6rem !important;
+}
+
+/* Swipe mode (default) */
+.hs[data-mode='swipe'] .hs-viewport {
+  flex: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  transition: height var(--duration-base, 0.2s) ease;
+}
+
+.hs[data-mode='swipe'] .hs-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.hs[data-mode='swipe'] .hs-track {
+  height: auto;
+  align-items: flex-start;
+}
+
+.hs[data-mode='swipe'] .hs-slide {
+  height: auto;
+  overflow: visible;
+  scroll-snap-align: start;
+  padding-bottom: var(--space-md);
+}
+
+/* ---- Who We Serve: one line of cards ---- */
+.hs-row {
+  overflow: hidden;
+}
+
+.hs-row-track.industry-grid {
+  display: flex;
+  align-items: flex-start; /* each card is only as tall as its own text */
+  grid-template-columns: none;
+  width: max-content;
+  gap: var(--space-md);
+  padding-inline: max(var(--gutter), calc((100% - var(--container)) / 2));
+  will-change: transform;
+}
+
+.hs-row-track.industry-grid::after {
+  content: '';
+  flex: 0 0 1px;
+}
+
+.hs-row-track.industry-grid > .card {
+  flex: 0 0 min(22rem, 80vw);
+}
+
+[data-hscroll='industries'][data-mode='swipe'] .hs-row {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+
+[data-hscroll='industries'][data-mode='swipe'] .hs-row::-webkit-scrollbar {
+  display: none;
+}
+
+[data-hscroll='industries'][data-mode='swipe'] .hs-row-track.industry-grid > .card {
+  scroll-snap-align: start;
+}
+
+[data-hscroll='industries'][data-mode='pin'] {
+  /* Wrap the heading and cards instead of filling the whole screen height */
+  padding-block: var(--space-xl);
+}
+
+[data-hscroll='industries'][data-mode='pin'] .section-head {
+  margin-bottom: var(--space-lg);
+}
+
+.hs-progress {
+  width: min(100% - var(--gutter) * 2, var(--container));
+  height: 2px;
+  margin: var(--space-lg) auto 0;
+  background: var(--hairline);
+  overflow: hidden;
+}
+
+.hs-progress > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
 }
