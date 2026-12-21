@@ -9,9 +9,14 @@
   // so ./dist exists (set in Worker → Settings → Build).
   // Custom Domains require an exact hostname match, so each www host
   // must be listed separately or it will not resolve / receive traffic.
+  // /decks and /decks/* run through src/worker.js first (password gate);
+  // everything else is served straight from the static assets.
+  "main": "./src/worker.js",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/decks", "/decks/*"]
   },
   "routes": [
     { "pattern": "gohiltechempire.com", "custom_domain": true },

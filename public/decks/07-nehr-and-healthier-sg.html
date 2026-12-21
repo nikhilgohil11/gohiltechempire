@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>gte.studio 07 · Singapore NEHR and Healthier SG</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"><style>body { font-family: 'Inter', Arial, sans-serif; color: #E9EDE8; }
+section { padding: 108px 128px 140px; background: #07080A; color: #E9EDE8; display: flex; flex-direction: column; gap: 32px; box-sizing: border-box; }
+section.alt { background: #0E1114; }
+section.accent { background: #10B981; }
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; color: #F2F4EF; margin: 0; }
+h1 { font-size: 96px; font-weight: 700; line-height: 1.0; letter-spacing: -2px; }
+h2 { font-size: 60px; font-weight: 700; line-height: 1.08; letter-spacing: -1px; }
+h3 { font-size: 30px; font-weight: 600; line-height: 1.2; }
+p { font-size: 24px; line-height: 1.42; color: #AEB8B4; margin: 0; }
+.hd { display: flex; flex-direction: column; gap: 14px; }
+.hd .eyebrow { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; letter-spacing: 3px; color: #10B981; }
+.hd .lede { font-size: 26px; color: #C3CBC8; }
+.accent h2 { color: #06110D; }
+.accent .hd .eyebrow { color: #06110D; }
+.accent .hd .lede { color: #0B2A1F; }
+.accent .foot p { color: #0B2A1F; }
+.tag { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; letter-spacing: 2px; color: #10B981; }
+.muted { color: #7F8A86; }
+.body { display: flex; flex-direction: column; gap: 24px; }
+.row { display: flex; flex-direction: row; gap: 24px; }
+.card { background: #12161A; border: 2px solid #1F2A26; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box; }
+.card.hi { border: 2px solid #10B981; background: #0D1A15; }
+.card h3 { color: #F2F4EF; }
+.card .desc { color: #AEB8B4; }
+.ico { width: 44px; height: 44px; color: #10B981; }
+.num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 60px; font-weight: 700; line-height: 1.0; color: #10B981; }
+.big { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 112px; font-weight: 700; line-height: 1.0; color: #10B981; letter-spacing: -2px; }
+.chips { display: flex; flex-direction: row; flex-wrap: wrap; gap: 12px; }
+.chip { font-size: 24px; color: #DCE3DF; background: #161C1F; border: 2px solid #24302C; border-radius: 999px; padding: 6px 20px; }
+.chip.on { color: #06110D; background: #10B981; border: 2px solid #10B981; }
+.band { display: flex; flex-direction: row; flex-wrap: wrap; gap: 12px; }
+.band .chip { color: #C9F2E2; background: #0D1A15; border: 2px solid #1C4636; }
+.accent .band .chip { color: #06110D; background: #34CF9A; border: 2px solid #06110D; }
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; flex-direction: row; justify-content: space-between; }
+.foot p { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: #6F7B77; letter-spacing: 1px; }
+.arrow { display: flex; align-items: center; justify-content: center; width: 56px; flex: none; }
+.arrow x-shape { width: 48px; height: 26px; background: #10B981; }
+.flowc { flex: 1; }
+.rail { display: flex; flex-direction: row; align-items: center; }
+.dot { width: 28px; height: 28px; border-radius: 14px; background: #10B981; flex: none; }
+.dot.ring { background: #07080A; border: 4px solid #10B981; box-sizing: border-box; }
+.line { flex: 1; height: 4px; background: #22302B; }
+.tlc { flex: 1; display: flex; flex-direction: column; gap: 14px; padding-right: 20px; }
+.date { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: #10B981; letter-spacing: 1px; }
+.tier { flex: 1; display: flex; flex-direction: column; gap: 0px; }
+.tier .card { border-radius: 20px 20px 0 0; }
+.step1 { height: 28px; background: #0F3A2B; border-radius: 0 0 14px 14px; }
+.step2 { height: 60px; background: #137452; border-radius: 0 0 14px 14px; }
+.step3 { height: 92px; background: #10B981; border-radius: 0 0 14px 14px; }
+.dur { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 700; color: #10B981; line-height: 1.05; }
+.tier ul { margin: 0; padding-left: 28px; }
+.tier li { font-size: 24px; line-height: 1.4; color: #C3CBC8; }
+.track { width: 760px; height: 36px; background: #161C1F; border-radius: 18px; overflow: hidden; flex: none; }
+.fill { height: 36px; background: #10B981; border-radius: 18px; }
+.blabel { width: 380px; flex: none; }
+.bval { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 700; color: #F2F4EF; width: 120px; flex: none; }
+.layer { display: flex; flex-direction: row; align-items: center; gap: 28px; background: #12161A; border: 2px solid #1F2A26; border-left: 8px solid #10B981; border-radius: 16px; padding: 20px 28px; box-sizing: border-box; }
+.layer .tag { width: 220px; flex: none; }
+.layer .txt { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.crow { display: flex; flex-direction: row; gap: 16px; align-items: flex-start; }
+.crow x-icon { width: 32px; height: 32px; flex: none; color: #10B981; }
+.crow.bad x-icon { color: #E58A5C; }
+.ctitle { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; letter-spacing: 2px; }
+.hubcol { width: 470px; height: 500px; display: flex; flex-direction: column; justify-content: space-between; flex: none; }
+.hubcol.l { align-items: flex-end; }
+.hubchip { height: 62px; display: flex; flex-direction: row; align-items: center; gap: 14px; padding: 0 22px; background: #12161A; border: 2px solid #24302C; border-radius: 14px; box-sizing: border-box; }
+.hubchip p { color: #E9EDE8; white-space: nowrap; }
+.hubchip .k { font-family: 'JetBrains Mono', 'Courier New', monospace; color: #10B981; }
+.core { width: 320px; height: 320px; border-radius: 160px; border: 3px solid #10B981; background: #0D1F18; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; flex: none; box-sizing: border-box; padding: 36px; }
+.core p { text-align: center; }
+.core h3 { text-align: center; }
+.term { background: #0B0E10; border: 2px solid #1F2A26; border-radius: 16px; padding: 24px 28px; display: flex; flex-direction: column; gap: 6px; }
+.term p { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: #9FE7C9; }
+.accent .arrow x-shape { background: #06110D; }
+.line.end { background: transparent; }
+.note { font-size: 24px; color: #7F8A86; }
+.accent .note { color: #0B2A1F; }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0px); } }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+.in { animation: rise 560ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 80ms); }
+.fd { animation: fadein 800ms ease-out both; animation-delay: calc(var(--i) * 80ms); }
+
+section { position: relative; }
+
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; }
+#stage > section { position: absolute; inset: 0; width: 1920px; height: 1080px; display: none; overflow: hidden; }
+#stage > section.on { display: flex; }
+#stage > section.on.go-next { animation: pushN 420ms cubic-bezier(.2,.7,.2,1) both; }
+#stage > section.on.go-prev { animation: pushP 420ms cubic-bezier(.2,.7,.2,1) both; }
+@keyframes pushN { from { transform: translateX(6%); opacity: .2; } to { transform: none; opacity: 1; } }
+@keyframes pushP { from { transform: translateX(-6%); opacity: .2; } to { transform: none; opacity: 1; } }
+section aside { display: none; }
+x-shape { display: block; clip-path: polygon(0 30%, 62% 30%, 62% 0, 100% 50%, 62% 100%, 62% 70%, 0 70%); }
+svg.xi { display: block; flex: none; }
+.ico { width: 44px; height: 44px; }
+#bar { position: fixed; left: 0; right: 0; bottom: 0; height: 44px; display: flex; align-items: center; justify-content: center; gap: 16px;
+  font: 14px/1 -apple-system, Helvetica, Arial, sans-serif; color: #AEB8B4; background: rgba(0,0,0,.55); opacity: 0; transition: opacity .25s; z-index: 5; }
+body:hover #bar, #bar:focus-within { opacity: 1; }
+#bar button { background: #12161A; color: #E9EDE8; border: 1px solid #24302C; border-radius: 8px; padding: 6px 14px; font: inherit; cursor: pointer; }
+#prog { position: fixed; left: 0; top: 0; height: 3px; background: #10B981; transition: width .3s; z-index: 6; }
+#notes { position: fixed; left: 0; right: 0; bottom: 44px; max-height: 30%; overflow: auto; display: none; padding: 16px 24px; z-index: 5;
+  font: 15px/1.45 -apple-system, Helvetica, Arial, sans-serif; color: #E9EDE8; background: rgba(10,14,13,.94); border-top: 1px solid #24302C; }
+body.shownotes #notes { display: block; }
+/* gte-responsive-v1 */
+
+.crow x-icon, .crow svg.xi { width: 32px; height: 32px; flex: none; color: #10B981; }
+.crow.bad x-icon, .crow.bad svg.xi { color: #E58A5C; }
+svg.xi { display: block; flex: none; width: 44px; height: 44px; color: #10B981; }
+.ico { width: 44px; height: 44px; flex: none; }
+.dense .card .ico { width: 40px; height: 40px; }
+.foot { position: absolute; left: 128px; right: 128px; bottom: 52px; width: auto; display: flex; flex-direction: row; justify-content: space-between; }
+@media (hover: none), (pointer: coarse) { #bar { opacity: 0.9; } }
+@media (max-width: 768px) {
+  html, body { overflow: auto; height: auto; background: #07080A; }
+  #stage { position: static; width: 100%; height: auto; transform: none !important; }
+  #stage > section { position: relative; width: 100%; height: auto; min-height: 100svh; padding: 36px 20px 84px; gap: 20px; overflow: visible; }
+  .row { flex-direction: column !important; gap: 16px !important; }
+  [style*="grid-template-columns"] { grid-template-columns: 1fr !important; gap: 16px !important; }
+  h1 { font-size: 38px; letter-spacing: -1px; }
+  h2 { font-size: 28px; letter-spacing: -0.5px; }
+  h3 { font-size: 20px; }
+  p, .hd .lede, .tier li, .chip, .tag, .hd .eyebrow, .date, .note, .term p, .ctitle { font-size: 16px; }
+  .num { font-size: 36px; }
+  .big { font-size: 56px; }
+  .dur { font-size: 28px; }
+  .bval { font-size: 24px; width: auto; }
+  .track { width: 100%; height: 24px; }
+  .fill { height: 24px; }
+  .blabel { width: 100%; }
+  .layer { flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px; }
+  .layer .tag { width: auto; }
+  .hubcol { width: 100%; height: auto; gap: 10px; }
+  .hubcol.l { align-items: stretch; }
+  .hubchip { height: auto; padding: 10px 14px; }
+  .hubchip p { white-space: normal; }
+  .core { width: 200px; height: 200px; padding: 20px; margin: 0 auto; }
+  .arrow { transform: rotate(90deg); width: 100%; height: 36px; }
+  .tlc { padding-right: 0; }
+  .rail { display: none; }
+  svg.fd { max-width: 100%; height: auto; }
+  svg.fd[width="150"] { display: none; }
+  .foot { position: static; width: 100%; margin-top: auto; padding-top: 16px; flex-wrap: wrap; gap: 8px; }
+  .foot p { font-size: 13px; }
+  #bar { height: auto; padding: 8px 10px; gap: 8px; flex-wrap: wrap; opacity: 1; }
+  #bar button { padding: 6px 10px; font-size: 13px; }
+}
+
+@media print { html, body { overflow: visible; height: auto; background: #fff; } #bar, #prog, #notes { display: none !important; }
+  #stage { position: static; transform: none !important; } #stage > section { position: relative; display: flex !important; page-break-after: always; animation: none !important; }
+  .in, .fd { animation: none !important; } @page { size: 1920px 1080px; margin: 0; } }
+</style></head><body><div id="prog"></div><div id="stage">
+<section id="cover">
+<div class="row" style="align-items:center;gap:48px;flex:1"><div style="flex:1;display:flex;flex-direction:column;gap:28px"><p class="tag in" style="--i:0">GTE.STUDIO · 07 · SINGAPORE HEALTHCARE</p><h1 class="in" style="--i:1">Get your CMS ready for NEHR and Healthier SG</h1><p class="lede in" style="--i:2;font-size:30px;color:#C3CBC8">For CMS vendors, HealthTech platforms and private clinics planning for the 2027 deadlines.</p><div class="chips"><p class="chip">HIA / NEHR</p><p class="chip">HSG &amp; SmartCMS</p><p class="chip">Cyber Essentials</p></div></div><svg class="fd" style="--i:2;flex:none" width="600" height="600" viewBox="0 0 600 600" aria-label="Orbit drawing: one core with connected service nodes"><circle cx="300" cy="300" r="280" fill="none" stroke="#1C2A25" stroke-width="2"/><circle cx="300" cy="300" r="200" fill="none" stroke="#1F3029" stroke-width="2"/><circle cx="300" cy="300" r="120" fill="none" stroke="#24372F" stroke-width="2"/><line x1="300" y1="300" x2="300" y2="20" stroke="#1B3B2F" stroke-width="2"/><line x1="300" y1="300" x2="519" y2="125" stroke="#1B3B2F" stroke-width="2"/><line x1="300" y1="300" x2="573" y2="362" stroke="#1B3B2F" stroke-width="2"/><line x1="300" y1="300" x2="421" y2="552" stroke="#1B3B2F" stroke-width="2"/><line x1="300" y1="300" x2="179" y2="552" stroke="#1B3B2F" stroke-width="2"/><line x1="300" y1="300" x2="27" y2="362" stroke="#1B3B2F" stroke-width="2"/><line x1="300" y1="300" x2="81" y2="125" stroke="#1B3B2F" stroke-width="2"/><line x1="300" y1="300" x2="441" y2="159" stroke="#1B3B2F" stroke-width="2"/><line x1="300" y1="300" x2="441" y2="441" stroke="#1B3B2F" stroke-width="2"/><line x1="300" y1="300" x2="159" y2="441" stroke="#1B3B2F" stroke-width="2"/><line x1="300" y1="300" x2="159" y2="159" stroke="#1B3B2F" stroke-width="2"/><circle cx="300" cy="20" r="20" fill="#07080A" stroke="#10B981" stroke-width="4"/><circle cx="519" cy="125" r="20" fill="#07080A" stroke="#10B981" stroke-width="4"/><circle cx="573" cy="362" r="20" fill="#07080A" stroke="#10B981" stroke-width="4"/><circle cx="421" cy="552" r="20" fill="#07080A" stroke="#10B981" stroke-width="4"/><circle cx="179" cy="552" r="20" fill="#07080A" stroke="#10B981" stroke-width="4"/><circle cx="27" cy="362" r="20" fill="#07080A" stroke="#10B981" stroke-width="4"/><circle cx="81" cy="125" r="20" fill="#07080A" stroke="#10B981" stroke-width="4"/><circle cx="441" cy="159" r="12" fill="#07080A" stroke="#10B981" stroke-width="4"/><circle cx="441" cy="441" r="12" fill="#07080A" stroke="#10B981" stroke-width="4"/><circle cx="159" cy="441" r="12" fill="#07080A" stroke="#10B981" stroke-width="4"/><circle cx="159" cy="159" r="12" fill="#07080A" stroke="#10B981" stroke-width="4"/><circle cx="300" cy="300" r="64" fill="#10B981"/><circle cx="300" cy="300" r="28" fill="#07080A"/></svg></div>
+<div class="foot"><p>gte.studio · Confidential</p><p>07 NEHR / HSG · 01 / 07</p></div>
+<aside>Old header said SEC-CLASS: PUB-ENG next to a confidential footer. This version uses one marking: Confidential. Check which one you want.</aside>
+</section>
+<section id="timeline" class="alt">
+<div class="hd"><p class="eyebrow in" style="--i:0">2027 TIMELINE</p><h2 class="in" style="--i:1">The clock is running on NEHR and HSG</h2></div><div class="row" style="gap:0px"><div class="tlc in" style="--i:3"><p class="date">1 DEC 2026</p><div class="rail"><div class="dot ring"></div><div class="line"></div></div><h3>SmartCMS update</h3><p>New framework takes effect [confirm]</p></div><div class="tlc in" style="--i:4"><p class="date">5 JAN 2027</p><div class="rail"><div class="dot ring"></div><div class="line"></div></div><h3>Session 1 closes</h3><p>SmartCMS 2027 registration [confirm]</p></div><div class="tlc in" style="--i:5"><p class="date">8 JUN 2027</p><div class="rail"><div class="dot ring"></div><div class="line"></div></div><h3>Session 2 &amp; list refresh</h3><p>HSG-compliant CMS list [confirm]</p></div><div class="tlc in" style="--i:6"><p class="date">31 AUG 2027</p><div class="rail"><div class="dot"></div><div class="line"></div></div><h3>Grant closes</h3><p>NEHR Connect Grant for GP clinics</p></div><div class="tlc in" style="--i:7"><p class="date">1 SEP 2027</p><div class="rail"><div class="dot"></div><div class="line end"></div></div><h3>Batch 1</h3><p>GP clinics, acute/community hospitals, labs, radiology (Batch 2: Sep 2028 · Batch 3: Mar 2030)</p></div></div><div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:24px"><div class="card in" style="--i:8;"><svg class="xi ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><h3>Onboarding takes time</h3><p class="desc">5-week clock starts only after code, HL7/FHIR and Cyber Essentials gaps are resolved.</p></div><div class="card in" style="--i:9;"><svg class="xi ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><h3>Clinics follow the list</h3><p class="desc">HSG clinics look for a compliant, listed CMS [confirm rules].</p></div><div class="card in" style="--i:9;"><svg class="xi ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><h3>Grant timing</h3><p class="desc">Clinics need readiness before 31 Aug 2027 to use the grant.</p></div></div>
+<div class="foot"><p>gte.studio · Confidential</p><p>07 NEHR / HSG · 02 / 07</p></div>
+<aside>Batch 1 per MOH: GP outpatient, acute hospitals, community hospitals, clinical labs, radiology and nuclear medicine. The old slide said private hospitals, which is wrong. Batch 2 is Sep 2028, Batch 3 is Mar 2030. Hollow dots are dates to confirm with Synapxe. Old wording said clinics are legally prohibited from adopting uncertified CMS; confirm the exact rule before using it.</aside>
+</section>
+<section id="hch">
+<div class="hd"><p class="eyebrow in" style="--i:0">TRACK 1 · HIA / NEHR</p><h2 class="in" style="--i:1">All three HCH pillars, engineered end to end</h2></div><div class="row" style="gap:0px;align-items:stretch"><div class="card flowc in" style="--i:3"><p class="num">01</p><h3>NEHR connectivity</h3><p class="desc">HL7/FHIR for First Schedule data (demographics, visits, ICD-10/SNOMED CT, Rx, labs) &amp; drug catalogue.</p></div><div class="arrow fd" style="--i:4"><x-shape kind="arrow-right"></x-shape></div><div class="card flowc in" style="--i:4"><p class="num">02</p><h3>Cyber/data security</h3><p class="desc">Cyber Essentials, clinician logins, Singpass/RBAC, HealthHub &amp; break-glass logs, PDPA/HCSA.</p></div><div class="arrow fd" style="--i:5"><x-shape kind="arrow-right"></x-shape></div><div class="card flowc in" style="--i:5"><p class="num">03</p><h3>Data portability</h3><p class="desc">Standard open-schema export routines for clinic-to-clinic moves with zero lock-in.</p></div></div><div class="row"><div class="card in" style="--i:7;flex:1"><p class="tag">AFTER GO-LIVE · A</p><h3>Synapxe conformance testing</h3><p class="desc">We support you through the test cycles. Synapxe decides.</p></div><div class="card in" style="--i:8;flex:1"><p class="tag">AFTER GO-LIVE · B</p><h3>2-month data quality window</h3><p class="desc">Monitoring and fixes before permanent HCH status.</p></div></div>
+<div class="foot"><p>gte.studio · Confidential</p><p>07 NEHR / HSG · 03 / 07</p></div>
+<aside>Pillar 1 covers demographics, visits, diagnoses (ICD-10 / SNOMED CT), prescriptions, lab orders and results. Pillar 2 also covers PDPA and HCSA controls and break-glass logging.</aside>
+</section>
+<section id="hsg" class="alt">
+<div class="hd"><p class="eyebrow in" style="--i:0">TRACK 2 · HEALTHIER SG</p><h2 class="in" style="--i:1">Work toward both Synapxe badges together</h2></div><div class="row" style="gap:0px;align-items:center;justify-content:center"><div class="hubcol l"><div class="hubchip in" style="--i:3"><p class="k">01</p><p>Enrolment · Patient/Consent</p></div><div class="hubchip in" style="--i:4"><p class="k">02</p><p>Resident Health Plan · CarePlan</p></div><div class="hubchip in" style="--i:5"><p class="k">03</p><p>Referrals · ServiceRequest</p></div></div><svg class="fd" style="--i:4;flex:none" width="150" height="500" viewBox="0 0 150 500" aria-label="Lines joining each item to the centre"><path d="M0 31 C 80 31, 70 250, 150 250" fill="none" stroke="#2A3F37" stroke-width="2"/><circle cx="4" cy="31" r="4" fill="#10B981"/><path d="M0 250 C 80 250, 70 250, 150 250" fill="none" stroke="#2A3F37" stroke-width="2"/><circle cx="4" cy="250" r="4" fill="#10B981"/><path d="M0 469 C 80 469, 70 250, 150 250" fill="none" stroke="#2A3F37" stroke-width="2"/><circle cx="4" cy="469" r="4" fill="#10B981"/></svg><div class="core in" style="--i:2"><p class="tag">TWO BADGES</p><h3>HSG-compliant CMS + HCH</h3><p>One combined test cycle</p></div><svg class="fd" style="--i:4;flex:none" width="150" height="500" viewBox="0 0 150 500" aria-label="Lines joining each item to the centre"><path d="M0 250 C 80 250, 70 31, 150 31" fill="none" stroke="#2A3F37" stroke-width="2"/><circle cx="146" cy="31" r="4" fill="#10B981"/><path d="M0 250 C 80 250, 70 250, 150 250" fill="none" stroke="#2A3F37" stroke-width="2"/><circle cx="146" cy="250" r="4" fill="#10B981"/><path d="M0 250 C 80 250, 70 469, 150 469" fill="none" stroke="#2A3F37" stroke-width="2"/><circle cx="146" cy="469" r="4" fill="#10B981"/></svg><div class="hubcol r"><div class="hubchip in" style="--i:3"><p class="k">04</p><p>Enrolment Benefits · Coverage</p></div><div class="hubchip in" style="--i:4"><p class="k">05</p><p>Care Reporting · QuestionnaireResp.</p></div><div class="hubchip in" style="--i:5"><p class="k">06</p><p>Patient Care Summary · Composition</p></div></div></div><div class="band in" style="--i:8"><p class="chip">CHAS</p><p class="chip">CDMP</p><p class="chip">CIDC</p><p class="chip">HSG screening &amp; vaccinations</p><p class="chip">PHPC (HSS)</p><p class="chip">DEROM</p><p class="chip">NIR / CMIS</p></div>
+<div class="foot"><p>gte.studio · Confidential</p><p>07 NEHR / HSG · 04 / 07</p></div>
+<aside>FHIR resources: Enrolment uses Patient and Consent; Resident Health Plan uses CarePlan; Referrals uses ServiceRequest; Enrolment Benefits uses Coverage and eligibility; Care Reporting uses QuestionnaireResponse; Patient Care Summary uses Composition. Old wording said a combined sprint reduces sandbox testing overhead by 50%. With no source, it now says one combined test cycle instead of two.</aside>
+</section>
+<section id="buyers">
+<div class="hd"><p class="eyebrow in" style="--i:0">TWO BUYERS</p><h2 class="in" style="--i:1">For CMS vendors and private clinic groups</h2></div><div class="row" style="align-items:stretch"><div class="card in" style="--i:3;flex:1;gap:16px"><svg class="xi ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><p class="tag">SOFTWARE VENDORS</p><h3>CMS &amp; HealthTech vendors</h3><div class="crow"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><p style="color:#DCE3DF">Keep clinic accounts and win new RFPs</p></div><div class="crow"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><p style="color:#DCE3DF">Keep your engineers on your roadmap</p></div><div class="crow"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><p style="color:#DCE3DF">We handle partner engagement, FHIR builds and conformance QA</p></div><div class="crow"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><p style="color:#DCE3DF">Updates for each June list refresh</p></div></div><div class="card hi in" style="--i:5;flex:1;gap:16px"><svg class="xi ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><p class="tag">CLINICAL OPERATIONS</p><h3>Private clinics &amp; medical groups</h3><div class="crow"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><p style="color:#DCE3DF">Audit of custom clinic systems and portals</p></div><div class="crow"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><p style="color:#DCE3DF">Fix security gaps, clinician logins and audit logs</p></div><div class="crow"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><p style="color:#DCE3DF">Interfaces ready before the 31 Aug 2027 grant deadline</p></div><div class="crow"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><p style="color:#DCE3DF">Support through onboarding and the data quality window</p></div></div></div>
+<div class="foot"><p>gte.studio · Confidential</p><p>07 NEHR / HSG · 05 / 07</p></div>
+<aside>Old wording: Gohil Tech Empire handles end-to-end Synapxe partner engagement. Now gte.studio.</aside>
+</section>
+<section id="plan" class="alt">
+<div class="hd"><p class="eyebrow in" style="--i:0">DELIVERY</p><h2 class="in" style="--i:1">From gap audit to Synapxe testing</h2></div><div class="row" style="gap:0px"><div class="tlc in" style="--i:3"><p class="date">WEEKS 1–2</p><div class="rail"><div class="dot"></div><div class="line"></div></div><h3>Gap audit &amp; registration</h3><p>HIA, Cyber Essentials and SmartCMS review; partner engagement.</p></div><div class="tlc in" style="--i:4"><p class="date">WEEKS 3–6</p><div class="rail"><div class="dot"></div><div class="line"></div></div><h3>NEHR, FHIR &amp; HSG build</h3><p>Translation layers, drug catalogue, six HSG services, CHAS/CDMP/NIR.</p></div><div class="tlc in" style="--i:5"><p class="date">WEEKS 5–8</p><div class="rail"><div class="dot"></div><div class="line"></div></div><h3>Security &amp; portability</h3><p>RBAC, audit and break-glass logs, encryption, export routines.</p></div><div class="tlc in" style="--i:6"><p class="date">CONFORMANCE</p><div class="rail"><div class="dot ring"></div><div class="line end"></div></div><h3>Testing &amp; monitoring</h3><p>Synapxe test scripts, go-live, 60-day monitoring.</p></div></div><div class="row"><div class="card in" style="--i:7;flex:1"><p class="tag">TIER 1</p><p class="dur">2 weeks</p><h3>Readiness &amp; gap audit</h3></div><div class="card in" style="--i:8;flex:1"><p class="tag">TIER 2</p><p class="dur">6–8 weeks</p><h3>Certification sprint through Synapxe testing</h3></div><div class="card in" style="--i:9;flex:1"><p class="tag">TIER 3</p><p class="dur">Annual</p><h3>Recertification &amp; updates</h3></div></div>
+<div class="foot"><p>gte.studio · Confidential</p><p>07 NEHR / HSG · 06 / 07</p></div>
+<aside>Old Tier 2 promised delivery of Synapxe badge approval. Synapxe decides; we support you through testing. Check: Tier 1 here is 2 weeks while other decks use 2–3 weeks.</aside>
+</section>
+<section id="cta" class="accent">
+<div class="hd"><p class="eyebrow in" style="--i:0">NEXT STEPS</p><h2 class="in" style="--i:1">Plan your 2027 Synapxe testing window</h2></div><div class="row" style="gap:0px;align-items:stretch"><div class="card flowc in" style="--i:3"><p class="num">01</p><h3>30-min readiness review</h3><p class="desc">Architecture, clinical data and milestones.</p></div><div class="arrow fd" style="--i:4"><x-shape kind="arrow-right"></x-shape></div><div class="card flowc in" style="--i:4"><p class="num">02</p><h3>Plan in 48 hours</h3><p class="desc">Gap plan, HL7/FHIR scope, Cyber Essentials checklist, timeline for the 2027 windows.</p></div><div class="arrow fd" style="--i:5"><x-shape kind="arrow-right"></x-shape></div><div class="card flowc in" style="--i:5"><p class="num">03</p><h3>Sprint 1 kickoff</h3><p class="desc">Partner engagement, NDA and Synapxe registration.</p></div></div><div class="band in" style="--i:7"><p class="chip">Client owns all adapters and integration code</p><p class="chip">Singapore presence [confirm]</p><p class="chip">Book a call: calendar.app.google/JAsJNJXf5roxGfhd9 · gohil@gte.studio</p></div>
+<div class="foot"><p>gte.studio · Confidential</p><p>07 NEHR / HSG · 07 / 07</p></div>
+<aside>Old slide said 20-minute review, guaranteed timeline, on-the-ground Singapore team with direct Synapxe liaison, and continuous 24/7 build velocity. Check: confirm the Singapore presence and support hours before adding them back.</aside>
+</section>
+</div><div id="notes"></div><div id="bar"><button id="prev" aria-label="Previous slide">‹ Prev</button><span id="cnt"></span><button id="next" aria-label="Next slide">Next ›</button><button id="nt">Notes (N)</button><button id="fs">Full screen (F)</button></div><script>
+(function(){
+  var st = document.getElementById('stage'), S = [].slice.call(st.children), i = 0, prog = document.getElementById('prog'),
+      cnt = document.getElementById('cnt'), notes = document.getElementById('notes');
+  function fit(){ if (innerWidth <= 768) { st.style.transform = 'none'; return; } var k = Math.min(innerWidth/1920, innerHeight/1080); st.style.transform = 'scale('+k+') translate(-50%,-50%)'; }
+  function show(n, dir){
+    n = Math.max(0, Math.min(S.length-1, n));
+    S.forEach(function(s){ s.classList.remove('on','go-next','go-prev'); });
+    var s = S[n]; void s.offsetWidth; s.classList.add('on'); if (dir) s.classList.add(dir > 0 ? 'go-next' : 'go-prev');
+    i = n; prog.style.width = (100*(n+1)/S.length)+'%'; cnt.textContent = (n+1)+' / '+S.length;
+    var a = s.querySelector('aside'); notes.textContent = a ? a.textContent : 'No speaker notes on this slide.';
+    history.replaceState(null, '', '#'+(n+1));
+  }
+  function go(d){ if (i+d >= 0 && i+d < S.length) show(i+d, d); }
+  addEventListener('resize', fit);
+  addEventListener('keydown', function(e){
+    if (['ArrowRight','ArrowDown','PageDown',' ','Enter'].indexOf(e.key) >= 0) { e.preventDefault(); go(1); }
+    else if (['ArrowLeft','ArrowUp','PageUp','Backspace'].indexOf(e.key) >= 0) { e.preventDefault(); go(-1); }
+    else if (e.key === 'Home') show(0, -1); else if (e.key === 'End') show(S.length-1, 1);
+    else if (e.key === 'n' || e.key === 'N') document.body.classList.toggle('shownotes');
+    else if (e.key === 'f' || e.key === 'F') { if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
+  });
+  document.getElementById('prev').onclick = function(){ go(-1); };
+  document.getElementById('next').onclick = function(){ go(1); };
+  document.getElementById('nt').onclick = function(){ document.body.classList.toggle('shownotes'); };
+  document.getElementById('fs').onclick = function(){ document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); };
+  st.addEventListener('click', function(e){ go(e.clientX < innerWidth/3 ? -1 : 1); });
+  var x0 = null; addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+  addEventListener('touchend', function(e){ if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); x0 = null; });
+  fit(); var h = parseInt(location.hash.slice(1), 10); show(h > 0 ? h-1 : 0, 0);
+})();
+</script></body></html>
